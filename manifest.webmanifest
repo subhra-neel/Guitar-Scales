@@ -1,13 +1,13 @@
 {
-  "name": "Guitar Chords & Scales",
+  "name": "Guitar Path",
   "short_name": "Guitar",
   "description": "Daily acoustic guitar practice that listens to your playing: tuner, chords, scales, strumming, progressions and the whole neck.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#ECEEE9",
-  "theme_color": "#3A271E",
+  "background_color": "#0B1126",
+  "theme_color": "#0B1126",
   "icons": [
     {
       "src": "icon-192.png",
