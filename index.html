@@ -381,6 +381,63 @@ nav button[aria-current="page"]{color:var(--go)!important}
 .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 .callout{border-left-color:var(--blue)}
 .sheet{font-weight:600}
+/* ===== v1.5 workout, warm-ups, stretches ===== */
+.wide{width:100%}
+.wohero{display:flex;align-items:center;gap:16px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#0F4A3C 0%,#141C3A 75%);border:1px solid rgba(46,229,143,.35);box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.wohero h1{font-size:clamp(1.5rem,6vw,2rem)}.wohero p{color:#D5DCF5}
+.woring{position:relative;flex:none;width:88px;height:88px;display:grid;place-items:center}
+.woring svg{position:absolute;inset:0;width:100%;height:100%}
+.woring>span{position:relative;font:900 1.35rem var(--f-display);line-height:1}.woring small{font-size:.8rem;color:var(--muted)}
+.woring.sm{width:54px;height:54px}.woring.sm>span{font-size:.92rem}
+.wosteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.wosteps li{display:flex;align-items:center;gap:10px}
+.wocheck{flex:none;width:36px;height:36px;border-radius:50%;border:2.5px solid var(--line);background:none;display:grid;place-items:center;color:transparent;padding:7px}
+.wocheck svg{width:100%;height:100%}
+.wosteps li.done .wocheck{background:var(--go);border-color:var(--go);color:var(--on-go)}
+.worow{flex:1;min-width:0;display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:10px 12px;color:var(--fg)}
+.worow .smeta{flex:1}.worow .smeta>span{font-size:.8rem}
+.wosteps li.next .worow{border-color:var(--go);box-shadow:0 0 0 3px rgba(46,229,143,.16)}
+.wosteps li.done .worow{opacity:.62}.wosteps li.done .worow b{text-decoration:line-through;text-decoration-color:rgba(243,246,255,.4)}
+.sthumb.sm{width:44px;height:44px;border-radius:12px}.sthumb.sm .ico{width:22px;height:22px}
+.upnext{flex:none;font:900 .68rem var(--f-display);text-transform:uppercase;letter-spacing:.06em;color:var(--on-go);background:var(--go);border-radius:999px;padding:4px 8px}
+.smeta .why{color:#9CC3FF!important}
+.wocard{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid rgba(46,229,143,.35);background:linear-gradient(135deg,#0F4A3C,var(--surface) 70%);border-radius:20px;padding:12px 14px;color:var(--fg);width:100%}
+.wocard .smeta{flex:1}.wocard .pbtn{flex:none;min-height:40px;padding:0 14px;pointer-events:none}.wocard .pbtn .ico{width:20px;height:20px}
+.wodone h2{display:flex;align-items:center;gap:8px;color:var(--go)}
+.days i.on{background:var(--go)}.days i.today{outline-color:var(--blue)}
+.st-player .p-x{flex:none}
+.wolen .seg{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.wolen .seg button{display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:7px 4px;font-weight:800}.wolen .seg small{font-size:.72rem;font-weight:700;opacity:.8}
+@media (min-width:640px){.sx-pic{max-height:62vh}.sx-pic svg{max-height:58vh}}
+.sx-body{flex:1 1 auto;overflow:auto;display:flex;align-items:center;justify-content:center;padding:12px max(16px, env(safe-area-inset-left, 0px))}
+.sx-card{width:min(820px,100%);display:grid;gap:16px;align-items:center}
+@media (min-width:640px){.sx-card{grid-template-columns:1fr 1fr;gap:24px}}
+.sx-pic{background:radial-gradient(circle at 50% 38%,#1D2D66,#0E1532);border:1px solid var(--line);border-radius:24px;aspect-ratio:5/4;width:100%;max-height:44vh;display:grid;place-items:center;padding:8px}
+.sx-pic svg{width:100%;height:100%;max-height:40vh}
+.sx-pic.sm{width:min(220px,60%);margin:0 auto}
+.sx-info{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sx-info h2{font-size:clamp(1.45rem,6vw,2.1rem)}
+.sx-info p{color:#D5DCF5;font-size:1rem;line-height:1.45}
+.sx-timer{display:flex;align-items:center;gap:16px}
+.sx-ring{position:relative;width:96px;height:96px;flex:none}.sx-ring svg{position:absolute;inset:0;width:100%;height:100%}
+.sx-ring b{position:absolute;inset:0;display:grid;place-items:center;font:900 2.1rem var(--f-display);font-variant-numeric:tabular-nums}
+.sx-phase{font:900 1.3rem var(--f-display)}.sx-phase.hold{color:var(--go)}.sx-phase.prep{color:#8DB6FF}
+.sx-intro{width:min(520px,100%);display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.sx-intro h2{font-size:clamp(1.6rem,6vw,2.2rem)}.sx-intro .analogy{font-size:1.05rem;font-weight:800;color:#CFE0FF}
+.sx-moves{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.sx-moves span{background:var(--surface-2);border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:700}
+.sx-done{width:84px;height:84px;border-radius:50%;background:var(--go);color:var(--on-go);display:grid;place-items:center;padding:20px}.sx-done svg{width:100%;height:100%}
+.sx-pic .spin{animation:spin 2.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sx-pic .tilt{animation:tilt 5s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(0)}30%,45%{transform:rotate(16deg)}70%,85%{transform:rotate(-16deg)}}
+.sx-pic .wig{animation:wig .22s ease-in-out infinite alternate}
+@keyframes wig{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.sx-pic .tap{fill:var(--go);opacity:.15;animation:tap 2.4s infinite}
+@keyframes tap{0%,22%{opacity:1}28%,100%{opacity:.15}}
+.sx-pic[data-ph="0"] .hfist,.sx-pic[data-ph="1"] .hopen{display:none}
+.sx-intro .sx-pic .hfist{display:none}
+@media (orientation:landscape) and (max-height:520px){.sx-pic{max-height:62vh}.sx-ring{width:76px;height:76px}.sx-ring b{font-size:1.6rem}}
+nav .inner{grid-template-columns:repeat(5,1fr)!important}
+nav button{font-size:.7rem!important}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
 </style>
 
@@ -403,6 +460,7 @@ nav button[aria-current="page"]{color:var(--go)!important}
 
   <main>
     <section class="view" data-view="home" id="v-home"></section>
+    <section class="view" data-view="workout" id="v-workout" hidden></section>
     <section class="view" data-view="songbook" id="v-songbook" hidden></section>
     <section class="view" data-view="practice" id="v-practice" hidden></section>
     <section class="view" data-view="me" id="v-me" hidden></section>
@@ -420,6 +478,7 @@ nav button[aria-current="page"]{color:var(--go)!important}
 
 <nav class="tabs" aria-label="Sections"><div class="inner">
   <button data-go="home" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button data-go="workout"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6v12M17.5 6v12M3 9v6M21 9v6M6.5 12h11"/></svg>Workout</button>
   <button data-go="songbook"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Songs</button>
   <button data-go="practice"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Practice</button>
   <button data-go="me"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</button>
@@ -443,6 +502,20 @@ nav button[aria-current="page"]{color:var(--go)!important}
     <button class="p-cbtn" data-act="p-hear" aria-label="Hear the next note" data-ico="ear"></button>
   </div>
   <div class="p-end" id="p-end" hidden></div>
+</div>
+<div id="stretch" class="player st-player" hidden>
+  <div class="p-top">
+    <button class="p-x" data-act="sx-close" aria-label="Close">×</button>
+    <div class="p-title"><b id="sx-title"></b><span id="sx-sub"></span></div>
+    <button class="p-cbtn" id="sx-voice" data-act="sx-voice" aria-pressed="true" aria-label="Voice cues" data-ico="ear"></button>
+  </div>
+  <div class="p-prog"><b id="sx-bar"></b></div>
+  <div class="sx-body" id="sx-body"></div>
+  <div class="p-ctrl" id="sx-ctrl" hidden>
+    <button class="p-cbtn" data-act="sx-prev" aria-label="Previous move" data-ico="prev"></button>
+    <button class="p-play" id="sx-toggle" data-act="sx-toggle" aria-label="Pause" data-ico="pause"></button>
+    <button class="p-cbtn" data-act="sx-next" aria-label="Skip this move" data-ico="skip"></button>
+  </div>
 </div>
 <div id="sheet" class="sheet-modal" hidden></div>
 
@@ -827,22 +900,26 @@ function todayPlan(){
   const {c:cod,why:whyC}=pickChord(),{p:pair,why:whyP}=pickPair(),{n:nod,why:whyN}=pickNote(),{id:pat,why:whyS}=pickStrum(),pg=pickProg();
   const ws=WEEK_SCALES[lv];const sw=ws[Math.floor(dn/7)%ws.length];
   const swName=`${KEYS[sw.root]} ${SCALES[sw.scale].name.toLowerCase()}${sw.pos?`, position ${sw.pos+1}`:''}`;
-  const sets=SETS[lv];const set=sets[dn%sets.length];
+  const sets=SETS[lv];const set=sets[dn%sets.length];const wu=pickWarm();
   const S={
-   tune:{k:'tune',min:2,t:'Tune up',d:'Tune by ear to the reference tones, then check yourself with the live tuner.',go:['ear',{panel:'tuner'}]},
+   stretch:{k:'stretch',min:routineMin('pre'),t:'Stretch your hands',short:'Stretch',d:'Shoulders, wrists and fingers, guided by voice and beeps. No guitar yet.',stretch:'pre'},
+   qstretch:{k:'stretch',min:routineMin('quick'),t:'Quick stretch',short:'Quick stretch',d:'Wrists and fingers in one minute. No guitar yet.',stretch:'quick'},
+   warm:{k:'warm',min:3,t:`Finger warm-up: ${EX[wu.id].title}`,short:'Finger warm-up',d:`${EX[wu.id].sub}. Slow and clean beats fast.`,why:wu.why,ex:wu.id},
+   cool:{k:'cool',min:routineMin('cool'),t:'Cool-down stretch',short:'Cool-down',d:'Let the fretting hand open up after pressing strings.',stretch:'cool'},
+   tune:{k:'tune',min:2,t:'Tune up',short:'Tune up',d:'Tune by ear to the reference tones, then check yourself with the live tuner.',go:['ear',{panel:'tuner'}]},
    spider:{k:'spider',min:3,t:'Spider warm-up',d:'One finger per fret, frets 1 to 4 on every string, at 60 bpm.',go:['scales',{scale:'chrom',pos:0}]},
-   neck:{k:'neck',min:2,t:`Note of the day: every ${BOTH[nod]}`,d:'Find it on all six strings, low E to high e, against the clock. Beat your last time.',why:whyN,go:['neck',{panel:'notes',note:nod}]},
-   cod:{k:'cod',min:2,t:`Chord of the day: ${label(cod.n)}`,d:'Run Check my chord, string by string. Fix any red string, then land the shape five times.',why:whyC,go:['chords',{chord:cod.n}]},
-   changes:{k:'changes',min:3,t:`One-minute changes: ${label(pair[0])} ↔ ${label(pair[1])}`,d:'Count clean changes in 60 seconds, by tapping or by letting the app listen. Beat your best by one.',why:whyP,go:['drills',{panel:'changes',a:pair[0],b:pair[1]}]},
-   strum:{k:'strum',min:3,t:`Strumming: ${patBy(pat).name}`,d:'Listen to it once, then play it muted with Listen & grade on. Add the chord at 85%.',why:whyS,go:['drills',{panel:'strum',pat}]},
-   prog:{k:'prog',min:4,t:`Progression: ${pg.P.name} in ${KEYS[pg.k]}${pg.P.mode==='min'?' minor':''}`,d:`${pg.capo?`Capo ${pg.capo}. `:''}One bar per chord. Keep strumming through every change.`,go:['drills',{panel:'prog',prog:pg.P.id,key:pg.k}]},
-   scale:{k:'scale',min:4,t:`Scale of the week: ${swName}`,d:'Play-along with Listen & grade on. Above 90%, add 5 bpm.',go:['scales',{root:sw.root,scale:sw.scale,pos:sw.pos}]},
-   jam:{k:'jam',min:4,t:'Jam with the band',d:'Minor pentatonic over the Minor anthem. Start with two or three notes and leave space; land on a teal note when the chord changes.',go:['songs',{panel:'jam'}]},
-   walk:{k:'walk',min:3,t:'Walk C across the neck',d:'All five CAGED shapes, 8 beats each. Say each shape’s name as you move.',go:['neck',{panel:'chords',root:0,q:'maj'}]},
-   rhythm:{k:'rhythm',min:3,t:`Rhythm switch: ${set.map(label).join(' · ')}`,d:'Four beats per chord at 60 bpm. Keep the strumming hand moving through the change.',go:['drills',{panel:'rhythm',set,per:4,bpm:60}]},
-   ear:{k:'ear',min:2,t:'Ear check',d:'Ten rounds of major or minor. Say the answer out loud before you tap.',go:['ear',{panel:'mm'}]},
+   neck:{k:'neck',min:2,short:'Note of the day',t:`Note of the day: every ${BOTH[nod]}`,d:'Find it on all six strings, low E to high e, against the clock. Beat your last time.',why:whyN,go:['neck',{panel:'notes',note:nod}]},
+   cod:{k:'cod',min:2,short:'Chord of the day',t:`Chord of the day: ${label(cod.n)}`,d:'Run Check my chord, string by string. Fix any red string, then land the shape five times.',why:whyC,go:['chords',{chord:cod.n}]},
+   changes:{k:'changes',min:3,short:'One-minute changes',t:`One-minute changes: ${label(pair[0])} ↔ ${label(pair[1])}`,d:'Count clean changes in 60 seconds, by tapping or by letting the app listen. Beat your best by one.',why:whyP,go:['drills',{panel:'changes',a:pair[0],b:pair[1]}]},
+   strum:{k:'strum',min:3,short:'Strumming',t:`Strumming: ${patBy(pat).name}`,d:'Listen to it once, then play it muted with Listen & grade on. Add the chord at 85%.',why:whyS,go:['drills',{panel:'strum',pat}]},
+   prog:{k:'prog',min:4,short:'Progression',t:`Progression: ${pg.P.name} in ${KEYS[pg.k]}${pg.P.mode==='min'?' minor':''}`,d:`${pg.capo?`Capo ${pg.capo}. `:''}One bar per chord. Keep strumming through every change.`,go:['drills',{panel:'prog',prog:pg.P.id,key:pg.k}]},
+   scale:{k:'scale',min:4,short:'Scale of the week',t:`Scale of the week: ${swName}`,d:'Play-along with Listen & grade on. Above 90%, add 5 bpm.',go:['scales',{root:sw.root,scale:sw.scale,pos:sw.pos}]},
+   jam:{k:'jam',min:4,short:'Jam',t:'Jam with the band',d:'Minor pentatonic over the Minor anthem. Start with two or three notes and leave space; land on a teal note when the chord changes.',go:['songs',{panel:'jam'}]},
+   walk:{k:'walk',min:3,short:'Walk the neck',t:'Walk C across the neck',d:'All five CAGED shapes, 8 beats each. Say each shape’s name as you move.',go:['neck',{panel:'chords',root:0,q:'maj'}]},
+   rhythm:{k:'rhythm',min:3,short:'Rhythm switch',t:`Rhythm switch: ${set.map(label).join(' · ')}`,d:'Four beats per chord at 60 bpm. Keep the strumming hand moving through the change.',go:['drills',{panel:'rhythm',set,per:4,bpm:60}]},
+   ear:{k:'ear',min:2,short:'Ear check',t:'Ear check',d:'Ten rounds of major or minor. Say the answer out loud before you tap.',go:['ear',{panel:'mm'}]},
   };
-  const order={short:['tune','cod','changes','strum'],std:['tune','spider','neck','cod','changes','strum','prog','scale','ear'],long:['tune','spider','neck','cod','changes','strum','prog','rhythm','scale','jam','walk','ear']}[state.settings.sessLen||'std'];
+  const order={short:['qstretch','tune','warm','cod','changes','strum'],std:['stretch','tune','warm','neck','cod','changes','strum','prog','scale','ear','cool'],long:['stretch','tune','warm','neck','cod','changes','strum','prog','rhythm','scale','jam','walk','ear','cool']}[state.settings.sessLen||'std'];
   return order.map(k=>S[k]);
 }
 function installCard(){
@@ -2327,6 +2404,7 @@ const SONGBOOK=[
    'blues-a']},
 ];
 const PATH_IDS=[].concat(...UNITS.map(u=>u.items.map(i=>typeof i==='string'?i:i.id)));
+const SONG_IDS=[].concat(...SONGBOOK.map(sec=>sec.items.map(i=>typeof i==='string'?i:i)));
 const unitOf=id=>UNITS.find(u=>u.items.some(i=>(typeof i==='string'?i:i.id)===id));
 const toolItem=id=>{for(const u of UNITS)for(const i of u.items)if(typeof i==='object'&&i.id===id)return i;return null;};
 const exRec=id=>(state.ex||(state.ex={}))[id]||{stars:0,best:0,plays:0};
@@ -2343,8 +2421,8 @@ function plSet(ex,mode){
   PL.chordSet=[...new Map(PL.evs.filter(e=>e.k==='c').map(e=>[e.f.join(','),e.f])).values()];
   PL.t=-ex.ts*spb;PL.run=false;PL.paused=false;PL.wait=null;PL.combo=0;PL.maxCombo=0;PL.pops=[];PL.done=false;PL.wrongs=0;PL.started=false;PL.helpKey='';
 }
-function openPlayer(id,mode){
-  const ex=EX[id];if(!ex)return;stopRun();plSet(ex,mode);
+function openPlayer(id,mode,wk){
+  const ex=EX[id];if(!ex)return;stopRun();PL.wk=wk||null;plSet(ex,mode);
   const el=$('#player');el.hidden=false;document.body.classList.add('noscroll');
   if(!insideClaude()&&!PL.pushed){try{history.pushState({player:1},'',location.href);PL.pushed=true;}catch(e){}}
   plChrome();plResize();plHelp(true);plDraw();
@@ -2491,7 +2569,8 @@ function plFinish(){
   const offs=PL.evs.filter(e=>e.off!=null&&e.res!=='miss').map(e=>e.off),off=offs.length&&PL.mode==='play'?Math.round(1000*offs.reduce((a,b)=>a+b,0)/offs.length):null;
   const prev=exRec(ex.id),rec={stars:Math.max(prev.stars,stars),best:Math.max(prev.best,PL.mode==='play'&&!watched?pct:0),plays:prev.plays+1,last:dkey()};
   if(!watched){state.ex[ex.id]=rec;const d=dkey();state.days[d]=Math.max(state.days[d]||0,1);pushRun({d,kind:'ex-'+ex.type,name:ex.title,acc:PL.mode==='play'?pct:100,off,n,bpm:Math.round(ex.bpm*PL.speed)});save();}
-  const nid=PATH_IDS[PATH_IDS.indexOf(ex.id)+1],next=nid&&(EX[nid]||toolItem(nid));
+  if(PL.wk){ensureToday();state.today.done[PL.wk]=true;save();}
+  const seq=WARM_IDS.includes(ex.id)?WARM_IDS:PATH_IDS.includes(ex.id)?PATH_IDS:SONG_IDS,si=seq.indexOf(ex.id),nid=si>=0?seq[si+1]:null,next=nid&&(EX[nid]||toolItem(nid)),wkNext=PL.wk?nextStep():null;
   const msg=watched?'Watch-and-listen run. Open the installed app to be heard and scored.':PL.mode==='practice'?'Every note found. Now try it in Play mode for up to three stars.':stars===3?'Brilliant. Move on, or come back tomorrow to keep it fresh.':stars===2?'Nearly there. One more run usually gets the third star.':stars===1?'Good start. Try Practice mode or a slower speed for the tricky parts.':'Too fast for now. Practice mode waits for you, then speed up.';
   const end=$('#p-end');end.hidden=false;
   end.innerHTML=`<div class="p-endcard">
@@ -2504,7 +2583,7 @@ function plFinish(){
       <button class="pbtn" data-act="p-retry">${ico('restart')}Again</button>
       ${PL.mode==='play'&&stars<2&&!watched?`<button class="pbtn blue" data-act="p-practice">Practice mode</button>`:''}
       ${PL.mode==='practice'?`<button class="pbtn blue" data-act="p-playmode">Play mode</button>`:''}
-      ${next?`<button class="pbtn go" data-act="p-next" data-id="${nid}">Next ${ico('play')}</button>`:`<button class="pbtn go" data-act="p-close">Done</button>`}
+      ${PL.wk?(wkNext?`<button class="pbtn go" data-act="p-step" data-k="${wkNext.k}">Next: ${wkNext.short||wkNext.t} ${ico('play')}</button>`:`<button class="pbtn go" data-act="p-close">Done</button>`):next?`<button class="pbtn go" data-act="p-next" data-id="${nid}">Next ${ico('play')}</button>`:`<button class="pbtn go" data-act="p-close">Done</button>`}
     </div></div>`;
   updTop();
 }
@@ -2516,16 +2595,17 @@ function updTop(){
   const st=streak(),m=measured(),goal=state.settings.goal||15,p=Math.min(1,m/goal),C=2*Math.PI*15;
   const s=$('#streakchip');if(s){s.querySelector('b').textContent=st;s.classList.toggle('on',!!state.days[dkey()]);}
   const g=$('#goalchip');if(g)g.innerHTML=`<svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--go)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 18 18)"/></svg><span>${m}<small>/${goal}</small></span>`;
-  const tool=!!TOOL_TAB[VIEW];$('#backbtn').hidden=!tool;$('#brandlogo').hidden=tool;$('#toptitle').textContent=tool?TOOL_TITLE[VIEW]:{home:'Guitar',songbook:'Songs',practice:'Practice',me:'Progress'}[VIEW]||'Guitar';
+  const tool=!!TOOL_TAB[VIEW];$('#backbtn').hidden=!tool;$('#brandlogo').hidden=tool;$('#toptitle').textContent=tool?TOOL_TITLE[VIEW]:{home:'Guitar',workout:'Workout',songbook:'Songs',practice:'Practice',me:'Progress'}[VIEW]||'Guitar';
 }
 setInterval(()=>{if(document.visibilityState==='visible')updTop();},30000);
-function exCard(id,big){const ex=EX[id],r=exRec(id),u=unitOf(id);return `<button class="scard" data-act="ex-open" data-id="${id}"><span class="sthumb t-${ex.type}" style="--uc:${u?u.color:'#4DA3FF'}">${ico(ex.type==='scale'?'scale':ex.type==='neck'?'neck':ex.type)}</span><span class="smeta"><b>${ex.title}</b><span>${ex.sub}</span>${starsSVG(r.stars,14)}</span></button>`;}
+function exCard(id,big){const ex=EX[id],r=exRec(id),u=unitOf(id);return `<button class="scard" data-act="ex-open" data-id="${id}"><span class="sthumb t-${ex.type}" style="--uc:${u?u.color:(ex.color||'#4DA3FF')}">${ico(ex.icon||(ex.type==='scale'?'scale':ex.type==='neck'?'neck':ex.type))}</span><span class="smeta"><b>${ex.title}</b><span>${ex.sub}</span>${starsSVG(r.stars,14)}</span></button>`;}
 function renderHome(){
   const nid=nextEx(),nx=EX[nid]||toolItem(nid),nu=unitOf(nid),r=exRec(nid),hr=new Date().getHours();
   $('#v-home').innerHTML=`
   ${installCard()}
-  ${state.welcomed?'':`<div class="ycard welcome"><h2>Welcome! Let’s get you playing</h2><p>Follow the path from the top. Each exercise scrolls notes toward a white line and listens to you play. Score high to earn up to three stars.</p>
+  ${state.welcomed?'':`<div class="ycard welcome"><h2>Welcome! Let’s get you playing</h2><p>Start each day with <b>Today’s workout</b>: a stretch, a finger warm-up and a few drills. Then follow the path below. Each exercise scrolls notes toward a white line and listens to you play; score high to earn up to three stars.</p>
     <div class="row"><button class="pbtn" data-act="go-tuner">Tune up first</button><button class="pbtn" data-act="cal-open">Calibrate timing</button><button class="pbtn go" data-act="welcomed">Got it</button></div></div>`}
+  ${workoutCard()}
   <div class="hero" style="--uc:${nu?nu.color:'#4DA3FF'}">
     <div class="hero-txt"><span class="kicker">${hr<12?'Good morning':hr<18?'Good afternoon':'Good evening'} · ${r.plays?'Keep going':'Up next'}</span><h1>${nx.title}</h1><p>${nu?nu.title+' · ':''}${nx.sub}</p>${starsSVG(r.stars,18)}</div>
     <button class="bigplay" data-act="ex-open" data-id="${nid}" aria-label="Open ${nx.title}">${IC.play}</button>
@@ -2552,22 +2632,24 @@ function renderSongbook(){
   </div></section>`;
 }
 const TILES=[
- ['ear',{panel:'tuner'},'Tuner','Live tuner and reference tones','#4DA3FF','metro'],
- ['chords',{},'Chord library','Every shape, check it, name any chord','#39D98A','chords'],
- ['scales',{},'Scales','Any key and position, graded play-along','#FF5C7A','scale'],
- ['neck',{panel:'notes'},'Notes on the neck','Note map and find-every-note','#FFCB47','neck'],
- ['neck',{panel:'chords'},'Chords across the neck','CAGED shapes and walk the neck','#B48CFF','neck'],
- ['drills',{panel:'strum'},'Strumming','Six patterns with timing grades','#FF9B45','strum'],
- ['drills',{panel:'changes'},'One-minute changes','Count clean chord changes','#2FD4D4','chords'],
- ['drills',{panel:'prog'},'Progressions','Any key, with automatic capo','#39D98A','chords'],
- ['drills',{panel:'rhythm'},'Rhythm switch','Change chords on the beat','#FF9B45','strum'],
- ['ear',{panel:'mm'},'Ear training','Major or minor, which chord, note finder','#4DA3FF','ear'],
- ['learn',{},'All lessons','Every idea with an analogy and hands-on steps','#FFCB47','notes'],
- ['rec',{},'Record yourself','Record and listen back','#FF5C7A','ear'],
+ ['drills',{panel:'strum'},'Strumming','Six patterns with timing grades','#FF9B45','strum','drill'],
+ ['drills',{panel:'changes'},'One-minute changes','Count clean chord changes','#2FD4D4','chords','drill'],
+ ['drills',{panel:'prog'},'Progressions','Any key, with automatic capo','#39D98A','chords','drill'],
+ ['drills',{panel:'rhythm'},'Rhythm switch','Change chords on the beat','#FF9B45','strum','drill'],
+ ['neck',{panel:'notes'},'Find every note','Race the clock to one note on all six strings','#FFCB47','neck','drill'],
+ ['neck',{panel:'chords'},'Walk the neck','One chord in five CAGED shapes','#B48CFF','neck','drill'],
+ ['ear',{panel:'tuner'},'Tuner','Live tuner and reference tones','#4DA3FF','metro','tool'],
+ ['chords',{},'Chord library','Every shape, check it, name any chord','#39D98A','chords','tool'],
+ ['scales',{},'Scales','Any key and position, graded play-along','#FF5C7A','scale','tool'],
+ ['ear',{panel:'mm'},'Ear training','Major or minor, which chord, note finder','#4DA3FF','ear','tool'],
+ ['learn',{},'All lessons','Every idea with an analogy and hands-on steps','#FFCB47','notes','tool'],
+ ['rec',{},'Record yourself','Record and listen back','#FF5C7A','ear','tool'],
 ];
 function renderPractice(){
-  $('#v-practice').innerHTML=`<h1 class="vh">Practice</h1><p class="muted">Free practice tools. Your path on Home picks exercises for you; use these to dig into one skill.</p>
-  <div class="tiles">${TILES.map(([v,p,t,d,c,i],k)=>`<button class="tile" data-act="tool" data-k="${k}" style="--uc:${c}"><span class="tico">${ico(i)}</span><b>${t}</b><span>${d}</span></button>`).join('')}</div>`;
+  $('#v-practice').innerHTML=`<h1 class="vh">Practice</h1><p class="muted">Pick one skill and dig in. Short on time? Today’s workout on the Workout tab puts these in order for you.</p>
+  <section class="stack" style="gap:10px"><h2>Warm up and stretch</h2>${warmSection()}</section>
+  <section class="stack" style="gap:10px"><h2>Drills</h2><div class="tiles">${tilesOf('drill')}</div></section>
+  <section class="stack" style="gap:10px"><h2>Tools</h2><div class="tiles">${tilesOf('tool')}</div></section>`;
 }
 function renderRecView(){$('#v-rec').innerHTML=`<div class="card stack" id="rec-card">${recHTML()}</div>`;}
 function renderMe(){
@@ -2576,6 +2658,7 @@ function renderMe(){
   <div class="mestats"><div>${ico('flame','fl')}<b>${streak()}</b><span>day streak</span></div><div>${star1(22)}<b>${got}</b><span>of ${tot} stars</span></div><div><b>${weekMinutes()}</b><span>min this week</span></div></div>
   <div class="ycard stack"><div class="row" style="justify-content:space-between"><h2>Daily goal</h2>${seg('goal',[['10','10 min'],['15','15 min'],['20','20 min'],['30','30 min']],String(state.settings.goal||15),'Daily goal')}</div>
     <p class="note">The ring at the top fills as you play. Practice time counts by itself while exercises and drills run.</p></div>
+  <div class="ycard stack"><h2>Warm-ups</h2><div class="prow"><b>Stretch sessions</b><span class="mono">${(state.stretch||{}).n||0}</span></div><div class="prow"><b>Finger warm-ups</b><div class="pbar"><b style="width:${Math.round(100*WARM_IDS.reduce((a,id)=>a+exRec(id).stars,0)/(WARM_IDS.length*3))}%;background:#2FD4D4"></b></div><span class="mono">${WARM_IDS.reduce((a,id)=>a+exRec(id).stars,0)}/${WARM_IDS.length*3}</span></div></div>
   <div class="ycard stack"><h2>Your path</h2>${UNITS.map(u=>{const g=unitStars(u),t=u.items.length*3;return `<div class="prow"><b>${u.title}</b><div class="pbar"><b style="width:${Math.round(100*g/t)}%;background:${u.color}"></b></div><span class="mono">${g}/${t}</span></div>`;}).join('')}</div>
   ${insightsHTML()}
   ${progressHTML()}
@@ -2591,7 +2674,7 @@ function exSheet(id){
   const notes=[...new Map(ex.events.filter(e=>e.k==='n').map(e=>[e.s+'-'+e.f,e])).values()];
   const what=uniq.length?`<div class="libdiag">${uniq.map(([n,sh])=>`<div><div style="width:76px">${chordSVG(sh)}</div><b>${label(n)}</b></div>`).join('')}</div>`
     :`<div class="fbwrap">${fretboardSVG({from:Math.max(0,Math.min(...notes.map(n=>n.f))-1),to:Math.max(...notes.map(n=>n.f))+1,notes:notes.map(n=>({s:n.s,f:n.f,label:n.hide?'?':SHARP[pc(OPEN[n.s]+n.f)]})),id:'sh-fb'})}</div>`;
-  openSheet(`<span class="kicker">${u?u.title:'Song'} · ${ex.bpm} bpm${ex.ts===3?' · 3/4':''}</span><h2>${ex.title}</h2><p>${ex.sub}</p>
+  openSheet(`<span class="kicker">${u?u.title:(ex.kicker||'Song')} · ${ex.bpm} bpm${ex.ts===3?' · 3/4':''}</span><h2>${ex.title}</h2><p>${ex.sub}</p>${ex.tip?`<p class="note">${ex.tip}</p>`:''}
     <div class="row" style="justify-content:space-between">${starsSVG(r.stars,22)}<span class="note">${r.best?`Best ${r.best}%`:r.plays?'Played in practice mode':'Not played yet'}</span></div>
     <span class="eyebrow">You’ll play</span>${what}
     <div class="row sheet-actions"><button class="pbtn blue big" data-act="ex-play" data-id="${id}" data-mode="practice">Practice<small>waits for you</small></button><button class="pbtn go big" data-act="ex-play" data-id="${id}" data-mode="play">${ico('play')}Play<small>scored, up to 3 stars</small></button></div>`);
@@ -2601,18 +2684,260 @@ function lessonSheet(ui){const u=UNITS[ui],L=u.lesson,first=u.items[0],fid=typeo
     <div class="row"><button class="pbtn go big" data-act="ex-open" data-id="${fid}">${ico('play')}Start this unit</button></div>`);}
 function openTool(v,p){closeSheet();go(v,p||{});}
 
+/* ---------- v1.5: finger warm-ups, guided stretches, daily workout ---------- */
+IC.stretch='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12V5.5a1.5 1.5 0 0 1 3 0V11M10 10V4a1.5 1.5 0 0 1 3 0v7M13 10.5V5a1.5 1.5 0 0 1 3 0v6.5M16 11V8a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.9-2.6L3.6 15a1.6 1.6 0 0 1 2.6-1.9L7 14.2"/></svg>';
+IC.workout='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6v12M17.5 6v12M3 9v6M21 9v6M6.5 12h11"/></svg>';
+IC.warm='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 9.3h19M2.5 14.6h19" opacity=".5"/><path d="M7.5 4v16M12 4v16M16.5 4v16" stroke-width="2.4"/><circle cx="5" cy="17.3" r="1.9" fill="currentColor"/><circle cx="9.8" cy="12" r="1.9" fill="currentColor"/><circle cx="14.3" cy="12" r="1.9" fill="currentColor"/><circle cx="19" cy="6.7" r="1.9" fill="currentColor"/></svg>';
+IC.check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+IC.prev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg>';
+IC.skip='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5v14M5 5l9 7-9 7z"/></svg>';
+
+/* finger warm-ups: played in the note highway, heard and scored like path exercises */
+const spiderAt=(st,order=[0,1,2,3])=>{const out=[];for(let s=0;s<6;s++)order.forEach(j=>out.push({s,f:st+j}));return out;};
+const upDown=(st,order)=>{const up=[],dn=[];for(let s=0;s<6;s++)order.forEach(j=>up.push({s,f:st+j}));for(let s=5;s>=0;s--)order.forEach(j=>dn.push({s,f:st+j}));return up.concat(dn).map((n,i)=>({k:'n',b:i,s:n.s,f:n.f,d:1}));};
+const WU={kicker:'Finger warm-up',color:'#2FD4D4',icon:'warm'};
+const WARM_IDS=[
+ defEx({...WU,id:'wu-spider5',title:'Spider at fret 5',sub:'1-2-3-4 on every string, frets 5 to 8',type:'notes',bpm:60,
+   tip:'One finger per fret: index on 5, middle on 6, ring on 7, little finger on 8. The frets sit closer together up here, so the stretch is smaller. It’s the kindest place to start on a guitar with high action.',
+   events:seqEvs(spiderAt(5),1,true)}),
+ defEx({...WU,id:'wu-diag',title:'Crossed fingers',sub:'1-3 then 2-4 on every string',type:'notes',bpm:60,
+   tip:'Frets 5, 7, 6, 8 on each string. Moving fingers that aren’t neighbours trains each finger to move on its own, which is what clean chord changes need.',
+   events:upDown(5,[0,2,1,3])}),
+ defEx({...WU,id:'wu-pairs',title:'Finger pairs',sub:'1-2, 2-3, 3-4 on the G and B strings',type:'notes',bpm:60,
+   tip:'Pick every note. Pair by pair: index and middle, middle and ring, ring and little finger. The ring and little fingers are the weakest pair; give them the same care.',
+   events:(()=>{const out=[];[3,4].forEach(s=>[[5,6],[6,7],[7,8]].forEach(([a,b])=>{for(let r=0;r<4;r++)out.push([s,a,.5],[s,b,.5]);}));return mel(out);})()}),
+ defEx({...WU,id:'wu-rev',title:'Reverse spider',sub:'4-3-2-1: lead with the little finger',type:'notes',bpm:60,
+   tip:'Place all four fingers on frets 5 to 8 first, then lift them off one at a time, little finger first. The fingers you aren’t using stay down.',
+   events:upDown(5,[3,2,1,0])}),
+ defEx({...WU,id:'wu-shift',title:'Shift up the neck',sub:'Four frets at a time along the B string',type:'notes',bpm:70,
+   tip:'Play frets 1 to 4, slide the whole hand up one fret, play 2 to 5, and so on up to fret 8, then come back down. The thumb travels with the hand.',
+   events:(()=>{const out=[];for(let st=1;st<=5;st++)for(let j=0;j<4;j++)out.push([4,st+j]);for(let st=5;st>=1;st--)for(let j=3;j>=0;j--)out.push([4,st+j]);return mel(out);})()}),
+ defEx({...WU,id:'wu-skip',title:'String skipping',sub:'Open strings: aim the pick across a gap',type:'notes',bpm:70,
+   tip:'A picking-hand warm-up. The fretting hand rests. Rest the heel of the picking hand lightly on the bridge so the pick knows where it is.',
+   events:mel(rep([[0,0],[2,0],[1,0],[3,0],[2,0],[4,0],[3,0],[5,0],[2,0],[4,0],[1,0],[3,0]],2).concat([[0,0,2]]))}),
+ defEx({...WU,icon:'chords',id:'wu-grabs',title:'Chord grabs',sub:'Em, C, G, D: land every finger at once',type:'chords',bpm:60,
+   tip:'Hover the shape just above the strings, then drop all fingers together like a stamp. Four beats per chord gives you time.',
+   events:chordEvs(rep(['Em','C','G','D'],2),4)}),
+ defEx({...WU,id:'wu-spider1',title:'Spider at fret 1',sub:'The full stretch: frets 1 to 4',type:'notes',bpm:60,
+   tip:'The widest frets on the neck. Do the fret 5 spider first. If the little finger can’t reach fret 4 yet, that’s normal; it comes with weeks, not days.',
+   events:seqEvs(spiderAt(1),1,true)}),
+];
+const WARM_LESSON={t:'Warm-ups are a sprinter’s strides',a:'Before a race, sprinters jog a few slow, perfect strides. Finger warm-ups do the same: slow, accurate reps wake up the wiring between brain and fingertips before you ask for speed.',
+ h:['Start with the spider at fret 5, where the frets sit closer together.','One finger per fret. Keep resting fingers hovering just above the strings: a finger that flies away has to travel back.','Slow and clean beats fast. Use Practice mode first, then Play at 50% or 75% speed.','Press just behind the fret wire with the lightest pressure that still rings clean. On a high-action guitar this saves your fingertips.']};
+function pickWarm(){
+  const ids=WARM_IDS.filter(id=>state.settings.level>1||id!=='wu-spider1');
+  const fresh=ids.find(id=>!exRec(id).plays);if(fresh)return {id:fresh,why:'A warm-up you haven’t tried yet.'};
+  return {id:ids[dayNum()%ids.length],why:'Warm-ups rotate daily so every finger gets its turn.'};
+}
+
+/* hand pictograms for the stretch guide */
+const HF='#26336A',HS='#EAF0FF',HG='#2EE58F';
+function handSVG({x=0,y=0,s=1,r=0,sp=0,fist=false,mx=false,arm=56,bend=null}={}){
+  const F=[[-15,44],[-5,51],[5,47],[15,37]],ang=[-13,-4,5,15],parts=[];
+  if(arm)parts.push(`<rect x="-17" y="22" width="34" height="${arm}" rx="12"/>`);
+  parts.push(`<rect x="-23" y="-16" width="46" height="50" rx="16"/>`);
+  F.forEach(([fx,L],i)=>{const l=fist?12:L,a=(fist?0:ang[i]*sp)+(bend&&bend[0]===i?bend[1]:0);parts.push(`<rect x="-5" y="${-l}" width="10" height="${l+8}" rx="5" transform="translate(${fx} -10) rotate(${a})"/>`);});
+  parts.push(fist?`<rect x="-5" y="-24" width="10" height="28" rx="5" transform="translate(-19 12) rotate(-72)"/>`:`<rect x="-5.5" y="-32" width="11" height="36" rx="5.5" transform="translate(-19 14) rotate(${-48-14*sp})"/>`);
+  const b=parts.join(''),knuckles=fist?`<path d="M-15 -14v8M-5 -16v8M5 -15v8" stroke="${HS}" stroke-width="2" stroke-linecap="round" opacity=".55"/>`:'';
+  return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${mx?-s:s} ${s})"><g fill="none" stroke="${HS}" stroke-width="5" stroke-linejoin="round">${b}</g><g fill="${HF}">${b}</g>${knuckles}</g>`;
+}
+function circArrow(cx,cy,r,cls='spin'){
+  const p=a=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)],a0=-90,a1=195,[x0,y0]=p(a0),[x1,y1]=p(a1),t=a1*Math.PI/180;
+  const dx=-Math.sin(t),dy=Math.cos(t),nx=Math.cos(t),ny=Math.sin(t),tip=[x1+dx*9,y1+dy*9],b1=[x1+nx*6,y1+ny*6],b2=[x1-nx*6,y1-ny*6];
+  return `<g class="${cls}" style="transform-origin:${cx}px ${cy}px"><path d="M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 1 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="${HG}" stroke-width="4" stroke-linecap="round"/><path d="M${tip[0].toFixed(1)} ${tip[1].toFixed(1)}L${b1[0].toFixed(1)} ${b1[1].toFixed(1)}L${b2[0].toFixed(1)} ${b2[1].toFixed(1)}z" fill="${HG}"/></g>`;
+}
+const arrowTo=(d,x,y,ang)=>{const t=ang*Math.PI/180,c=Math.cos(t),s=Math.sin(t);return `<path d="${d}" fill="none" stroke="${HG}" stroke-width="4" stroke-linecap="round"/><path d="M${(x+c*9).toFixed(1)} ${(y+s*9).toFixed(1)}L${(x-s*6).toFixed(1)} ${(y+c*6).toFixed(1)}L${(x+s*6).toFixed(1)} ${(y-c*6).toFixed(1)}z" fill="${HG}"/>`;};
+const bust=(tilt)=>`<g stroke="${HS}" stroke-width="4" fill="${HF}" stroke-linejoin="round"><path d="M34 158C34 112 60 98 100 98S166 112 166 158Z"/><g class="${tilt?'tilt':''}" style="transform-origin:100px 100px"><rect x="88" y="70" width="24" height="34" rx="8"/><circle cx="100" cy="52" r="26"/></g></g>`;
+const svgWrap=inner=>`<svg viewBox="0 0 200 160" role="img" aria-hidden="true">${inner}</svg>`;
+const PIC={
+ shoulders:()=>svgWrap(bust(false)+circArrow(46,112,15)+circArrow(154,112,15)),
+ neck:()=>svgWrap(bust(true)+arrowTo('M128 26Q150 34 152 58',152,58,90)),
+ circles:()=>svgWrap(handSVG({x:52,y:70,s:.8,fist:true,arm:80})+handSVG({x:148,y:70,s:.8,fist:true,mx:true,arm:80})+circArrow(52,68,32)+circArrow(148,68,32)),
+ fan:()=>svgWrap(`<g class="hopen">${handSVG({x:60,y:86,s:.95,sp:1.2})}${handSVG({x:140,y:86,s:.95,sp:1.2,mx:true})}</g><g class="hfist">${handSVG({x:60,y:86,s:.95,fist:true})}${handSVG({x:140,y:86,s:.95,fist:true,mx:true})}</g>`),
+ flexor:()=>svgWrap(`<rect x="-10" y="100" width="128" height="30" rx="14" fill="${HF}" stroke="${HS}" stroke-width="4"/>`+handSVG({x:128,y:80,s:1,r:-18,arm:0})+arrowTo('M150 22Q132 4 108 18',108,18,150)+`<text x="16" y="150" fill="${HS}" font-size="12" font-weight="800" font-family="Nunito,system-ui,sans-serif" opacity=".7">palm faces away</text>`),
+ extensor:()=>svgWrap(`<rect x="-10" y="28" width="128" height="30" rx="14" fill="${HF}" stroke="${HS}" stroke-width="4"/>`+handSVG({x:128,y:80,s:1,r:198,arm:0})+arrowTo('M150 142Q130 158 106 144',106,144,210)+`<text x="8" y="122" fill="${HS}" font-size="12" font-weight="800" font-family="Nunito,system-ui,sans-serif" opacity=".7">palm faces you</text>`),
+ thumb:()=>svgWrap(handSVG({x:110,y:84,s:1.15,sp:.4,arm:60})+circArrow(62,77,15)),
+ taps:()=>{const s=1.15,cx=100,cy=88,F=[[-15,44],[-5,51],[5,47],[15,37]],ang=[-13,-4,5,15],sp=.35;
+   const tips=F.map(([fx,L],i)=>{const a=ang[i]*sp*Math.PI/180,px=fx+(L-5)*Math.sin(a),py=-10-(L-5)*Math.cos(a);return [cx+px*s,cy+py*s];});
+   return svgWrap(handSVG({x:cx,y:cy,s,sp,arm:60})+tips.map(([x,y],i)=>`<circle class="tap" style="animation-delay:${i*0.6}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8"/>`).join('')+`<circle cx="${(cx-41.3*s).toFixed(1)}" cy="${(cy-6*s).toFixed(1)}" r="7" fill="${HG}"/>`);},
+ prayer:()=>svgWrap(handSVG({x:88,y:66,s:.95,r:10,arm:64})+handSVG({x:112,y:66,s:.95,r:-10,mx:true,arm:64})+arrowTo('M170 34V104',170,104,90)),
+ shake:()=>svgWrap(`<g class="wig" style="transform-origin:56px 20px">${handSVG({x:56,y:78,s:.9,r:180,arm:64})}</g><g class="wig" style="transform-origin:144px 20px;animation-delay:.12s">${handSVG({x:144,y:78,s:.9,r:180,mx:true,arm:64})}</g><path d="M30 142l-8 8M50 150l-4 9M150 150l4 9M170 142l8 8" stroke="${HG}" stroke-width="4" stroke-linecap="round"/>`),
+ pullback:()=>svgWrap(handSVG({x:100,y:90,s:1.15,sp:.3,arm:60,bend:[0,-30]})+arrowTo('M58 30Q48 46 56 62',56,62,100)),
+};
+
+/* stretch moves and routines */
+const STRETCH={
+ shoulders:{t:'Shoulder rolls',pic:'shoulders',secs:15,go:'Keep rolling',cue:'Roll both shoulders up, back and down, slowly. Five times back, then five times forward. Let your arms hang loose.',say:'Roll the shoulders back slowly.'},
+ neck:{t:'Neck release',pic:'neck',secs:10,sides:['Right side','Left side'],go:'Hold gently',cue:'Tilt your ear toward your shoulder and let the head hang. Breathe out. Don’t pull with your hand.',say:'Tilt your ear toward your shoulder.'},
+ wrists:{t:'Wrist circles',pic:'circles',secs:16,go:'Keep circling',cue:'Make loose fists and draw slow circles with both wrists. Five one way, five the other.',say:'Slow circles with both wrists.'},
+ fans:{t:'Finger fans',pic:'fan',secs:16,beat:2,beats:['Open wide','Soft fist'],cue:'Spread all ten fingers wide like a starfish, then close soft fists. Switch on every beep.',say:'Open wide, then soft fists. Switch on every beep.'},
+ flexor:{t:'Forearm stretch, palm away',pic:'flexor',secs:12,sides:['Left arm','Right arm'],go:'Hold gently',cue:'Arm straight out in front, palm facing away like a stop sign, fingers up. With the other hand, ease the fingers back toward you until you feel a mild pull under the forearm.',say:'Arm out, palm away, ease the fingers back.'},
+ extensor:{t:'Forearm stretch, palm in',pic:'extensor',secs:12,sides:['Left arm','Right arm'],go:'Hold gently',cue:'Arm straight out, wrist bent so the fingers point down. With the other hand, ease the back of the hand toward you until you feel a mild pull on top of the forearm.',say:'Arm out, fingers down, ease the hand toward you.'},
+ thumbs:{t:'Thumb circles',pic:'thumb',secs:12,go:'Keep circling',cue:'Slow circles with both thumbs, five each way. The thumb anchors your hand behind the neck, so it needs waking up too.',say:'Slow circles with both thumbs.'},
+ taps:{t:'Fingertip taps',pic:'taps',secs:16,go:'Keep tapping',cue:'Touch your thumb to each fingertip in turn: index, middle, ring, little, and back. Both hands at once. Press lightly, like fretting a note.',say:'Thumb to each fingertip, both hands.'},
+ prayer:{t:'Prayer stretch',pic:'prayer',secs:15,go:'Hold gently',cue:'Palms together in front of your chest, fingers up. Slowly lower your hands toward your waist, palms still together, until you feel a gentle stretch.',say:'Palms together, lower them slowly.'},
+ shake:{t:'Shake out',pic:'shake',secs:8,go:'Shake it loose',cue:'Let your hands hang and shake them loose, like flicking water off your fingers.',say:'Shake your hands loose.'},
+ pullback:{t:'Finger pull-backs',pic:'pullback',secs:16,sides:['Fretting hand','Picking hand'],go:'One finger at a time',cue:'With the other hand, gently ease each finger back, one at a time, about two seconds each. After pressing strings, let the fingers open.',say:'Ease each finger back, one at a time.'},
+};
+const ROUTINES={
+ pre:{t:'Stretch before playing',short:'Stretch your hands',sub:'Shoulders, wrists and fingers',moves:['shoulders','neck','wrists','fans','flexor','extensor','thumbs','taps','prayer','shake'],
+   a:'Tendons in your forearms behave like honey: stiff when cold, smooth when warm. Three minutes of gentle movement gets them flowing, so your fingers glide to the frets instead of fighting them. That matters most on a guitar with high action, which asks for extra pressure.',
+   done:'Hands are warm',after:'Now pick up the guitar for a finger warm-up.'},
+ quick:{t:'Quick stretch',short:'Quick stretch',sub:'One minute when time is short',moves:['wrists','fans','prayer','shake'],
+   a:'Like a quick top-up of oil before a short drive: not the full service, but your hands start moving smoothly.',
+   done:'Ready to play',after:'Pick up the guitar for a finger warm-up.'},
+ cool:{t:'Cool-down',short:'Cool-down stretch',sub:'Let the hands open after playing',moves:['shake','pullback','flexor','extensor','prayer','shoulders'],
+   a:'A runner walks for a minute after the race instead of stopping dead. Your fretting hand has been squeezing for a while; now let it open slowly.',
+   done:'Session complete',after:'Sore fingertips are normal for the first few weeks while calluses grow. Rest them until tomorrow.'},
+};
+const SX_SAFE='Gentle is the rule: a mild pull, never pain. Stop if you feel tingling, numbness or sharp pain.';
+const routineSecs=rk=>ROUTINES[rk].moves.reduce((a,id)=>{const m=STRETCH[id],n=(m.sides||[0]).length;return a+m.secs*n+3+(n-1)*2;},0);
+const routineMin=rk=>Math.max(1,Math.round(routineSecs(rk)/60));
+
+const SX={r:null,segs:[],i:0,phase:'prep',el:0,last:0,paused:false,timer:null,wk:null,pushed:false,running:false,done:false,lastBeat:-1,lastTick:-1};
+const sxVoice=()=>state.settings.voice!==false;
+function sxSay(t){if(!sxVoice()||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1;u.volume=1;speechSynthesis.speak(u);}catch(e){}}
+function sxSegs(rk){const out=[];ROUTINES[rk].moves.forEach(id=>{const m=STRETCH[id];(m.sides||[null]).forEach((side,j)=>out.push({id,m,side,secs:m.secs,prep:j?2:3}));});return out;}
+function openStretch(rk,wk){
+  stopRun();closeSheet();SX.r=rk;SX.segs=sxSegs(rk);SX.i=0;SX.wk=wk||null;SX.running=false;SX.done=false;SX.paused=false;
+  $('#stretch').hidden=false;document.body.classList.add('noscroll');
+  if(!insideClaude()&&!SX.pushed){try{history.pushState({stretch:1},'',location.href);SX.pushed=true;}catch(e){}}
+  $('#sx-title').textContent=ROUTINES[rk].t;$('#sx-sub').textContent=`${routineMin(rk)} min · ${ROUTINES[rk].moves.length} moves · no guitar needed`;
+  $('#sx-voice').setAttribute('aria-pressed',String(sxVoice()));
+  sxIntro();
+}
+function sxIntro(){
+  const R=ROUTINES[SX.r];$('#sx-ctrl').hidden=true;$('#sx-bar').style.width='0%';
+  $('#sx-body').innerHTML=`<div class="sx-intro">
+    <div class="sx-pic sm">${PIC[STRETCH[R.moves[0]].pic]()}</div>
+    <span class="kicker">${routineMin(SX.r)} min · ${R.moves.length} moves · no guitar needed</span>
+    <h2>${R.t}</h2><p class="analogy">${R.a}</p>
+    <div class="sx-moves">${R.moves.map(id=>`<span>${STRETCH[id].t}</span>`).join('')}</div>
+    <p class="note">${SX_SAFE} ${sxVoice()?'A voice reads each move, so you can look away from the screen.':'Voice cues are off; beeps mark each change.'}</p>
+    <button class="pbtn go big" data-act="sx-start">${ico('play')}Start</button></div>`;
+}
+function sxStart(){A.init();freeSpeaker();claimRun(sxStop);SX.running=true;SX.done=false;SX.paused=false;$('#sx-ctrl').hidden=false;sxEnter(0);clearInterval(SX.timer);SX.timer=setInterval(sxTick,100);}
+function sxEnter(i){
+  SX.i=Math.max(0,Math.min(SX.segs.length-1,i));SX.phase='prep';SX.el=0;SX.last=performance.now();SX.lastBeat=-1;SX.lastTick=-1;
+  const s=SX.segs[SX.i],prev=SX.segs[SX.i-1],sw=prev&&prev.id===s.id;
+  sxSay(sw?`Switch. ${s.side}.`:`${SX.i?'Next. ':''}${s.m.t}${s.side?', '+s.side.toLowerCase():''}. ${s.m.say}`);
+  if(A.ctx)A.click(A.now(),false);
+  sxRender();sxPaint();
+}
+function sxTick(){
+  if(!SX.running||SX.paused)return;const now=performance.now();SX.el+=(now-SX.last)/1000;SX.last=now;const s=SX.segs[SX.i];
+  if(SX.phase==='prep'){if(SX.el>=s.prep){SX.phase='hold';SX.el=0;A.click(A.now(),true);try{navigator.vibrate&&navigator.vibrate(40);}catch(e){}}}
+  else{
+    const left=s.secs-SX.el;
+    if(s.m.beat){const b=Math.floor(SX.el/s.m.beat);if(b!==SX.lastBeat){SX.lastBeat=b;if(b>0)A.click(A.now(),b%2===0);}}
+    else{const sec=Math.ceil(left);if(left<=3&&sec>0&&sec!==SX.lastTick){SX.lastTick=sec;A.click(A.now(),false);}}
+    if(SX.el>=s.secs){if(SX.i+1<SX.segs.length){sxEnter(SX.i+1);return;}sxFinish();return;}
+  }
+  sxPaint();
+}
+function sxRender(){
+  const s=SX.segs[SX.i],m=s.m,R=ROUTINES[SX.r],mi=R.moves.indexOf(s.id),nx=SX.segs.slice(SX.i+1).find(x=>x.id!==s.id);
+  $('#sx-body').innerHTML=`<div class="sx-card">
+    <div class="sx-pic" id="sx-pic" data-ph="0">${PIC[m.pic]()}</div>
+    <div class="sx-info">
+      <span class="kicker">Move ${mi+1} of ${R.moves.length}${s.side?` · ${s.side}`:''}</span>
+      <h2>${m.t}</h2><p>${m.cue}</p>
+      <div class="sx-timer"><div class="sx-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="8"/><circle id="sx-arc" cx="50" cy="50" r="44" fill="none" stroke="var(--go)" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5 276.5" transform="rotate(-90 50 50)"/></svg><b id="sx-sec"></b></div><span class="sx-phase" id="sx-phase"></span></div>
+      ${nx?`<p class="note">Next: ${nx.m.t}</p>`:'<p class="note">Last move</p>'}
+    </div></div>`;
+}
+function sxPaint(){
+  const s=SX.segs[SX.i];if(!s||!$('#sx-arc'))return;const prep=SX.phase==='prep',dur=prep?s.prep:s.secs,left=Math.max(0,dur-SX.el),C=276.5;
+  const arc=$('#sx-arc');arc.setAttribute('stroke-dashoffset',(C*(1-left/dur)).toFixed(1));arc.setAttribute('stroke',prep?'var(--blue)':'var(--go)');
+  $('#sx-sec').textContent=Math.ceil(left);
+  const prev=SX.segs[SX.i-1],sw=prev&&prev.id===s.id,ph=$('#sx-phase'),bi=s.m.beat&&!prep?Math.floor(SX.el/s.m.beat)%2:0;
+  ph.className='sx-phase '+(prep?'prep':'hold');ph.textContent=SX.paused?'Paused':prep?(sw?`Switch: ${s.side.toLowerCase()}`:'Get ready'):s.m.beats?s.m.beats[bi]:s.m.go;
+  const pic=$('#sx-pic');if(pic)pic.dataset.ph=String(bi);
+  const tot=SX.segs.reduce((a,x)=>a+x.prep+x.secs,0),doneT=SX.segs.slice(0,SX.i).reduce((a,x)=>a+x.prep+x.secs,0)+(prep?SX.el:s.prep+SX.el);
+  $('#sx-bar').style.width=Math.min(100,100*doneT/tot).toFixed(1)+'%';
+  const tg=$('#sx-toggle');tg.innerHTML=SX.paused?IC.play:IC.pause;tg.setAttribute('aria-label',SX.paused?'Resume':'Pause');
+}
+function sxStop(){clearInterval(SX.timer);SX.timer=null;SX.running=false;releaseRun(sxStop);try{'speechSynthesis' in window&&speechSynthesis.cancel();}catch(e){}}
+function sxFinish(){
+  sxStop();SX.done=true;const R=ROUTINES[SX.r];
+  state.stretch=state.stretch||{n:0,last:''};state.stretch.n++;state.stretch.last=dkey();
+  if(SX.wk){ensureToday();state.today.done[SX.wk]=true;}
+  save();updTop();sxSay(`${R.done}. ${R.after}`);A.click(A.now(),true);A.click(A.now()+0.18,true);
+  const nx=SX.wk?nextStep():null;$('#sx-ctrl').hidden=true;$('#sx-bar').style.width='100%';
+  $('#sx-body').innerHTML=`<div class="sx-intro"><span class="sx-done">${IC.check}</span><h2>${R.done}</h2><p>${R.after}</p>
+    <p class="note">Stretch sessions so far: ${state.stretch.n}</p>
+    <div class="p-endbtns"><button class="pbtn" data-act="sx-start">${ico('restart')}Again</button>
+    ${nx?`<button class="pbtn go" data-act="sx-step" data-k="${nx.k}">Next: ${nx.short||nx.t} ${ico('play')}</button>`:`<button class="pbtn go" data-act="sx-close">Done</button>`}</div></div>`;
+}
+function sxClose(fromPop){sxStop();$('#stretch').hidden=true;if($('#player').hidden&&$('#sheet').hidden)document.body.classList.remove('noscroll');
+  if(SX.pushed&&!fromPop){SX.pushed=false;try{history.back();}catch(e){}}SX.pushed=false;renderView(VIEW);updTop();}
+function sxToggle(){if(!SX.running)return;SX.paused=!SX.paused;SX.last=performance.now();if(SX.paused){try{speechSynthesis.cancel();}catch(e){}}sxPaint();}
+
+/* workout steps */
+let WO=null,TOOL_FROM=null;
+const STEP_LOOK={stretch:['stretch','#2FD4D4'],tune:['metro','#4DA3FF'],warm:['warm','#2FD4D4'],neck:['neck','#FFCB47'],cod:['chords','#39D98A'],changes:['chords','#2FD4D4'],strum:['strum','#FF9B45'],prog:['chords','#39D98A'],rhythm:['strum','#FF9B45'],scale:['scale','#FF5C7A'],jam:['jam','#39D98A'],walk:['neck','#B48CFF'],ear:['ear','#4DA3FF'],cool:['stretch','#B48CFF']};
+function nextStep(){ensureToday();return todayPlan().find(p=>!state.today.done[p.k]);}
+function openStep(k){
+  const p=todayPlan().find(x=>x.k===k);if(!p)return;
+  if(p.stretch){openStretch(p.stretch,k);return;}
+  if(p.ex){closeSheet();openPlayer(p.ex,null,k);return;}
+  WO={k,t0:Date.now()};go(p.go[0],{...p.go[1],from:'workout'});
+}
+function openStepLater(k){setTimeout(()=>openStep(k),380);}
+function woRing(done,n,size){const C=2*Math.PI*44,p=n?done/n:0;return `<span class="woring${size==='sm'?' sm':''}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--surface-2)" stroke-width="10"/>${p?`<circle cx="50" cy="50" r="44" fill="none" stroke="var(--go)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/>`:''}</svg><span><b>${done}</b><small>/${n}</small></span></span>`;}
+function workoutCard(){
+  ensureToday();const plan=todayPlan(),done=plan.filter(p=>state.today.done[p.k]).length,total=plan.reduce((a,p)=>a+p.min,0),all=done===plan.length;
+  return `<button class="wocard" data-go="workout">${woRing(done,plan.length,'sm')}<span class="smeta"><span class="kicker">Daily workout</span><b>${all?'Today’s workout is done':'Today’s workout'}</b><span>${all?'Great work. Come back tomorrow.':done?`${done} of ${plan.length} steps done · ${total} min`:`${total} min · stretch, warm up, drills`}</span></span><span class="pbtn ${all?'':'go'}">${all?ico('check'):done?'Continue':'Start'}</span></button>`;
+}
+function stretchCard(rk){const R=ROUTINES[rk];return `<button class="scard" data-act="sx-open" data-r="${rk}"><span class="sthumb" style="--uc:${rk==='cool'?'#B48CFF':'#2FD4D4'}">${ico('stretch')}</span><span class="smeta"><b>${R.t}</b><span>${routineMin(rk)} min · ${R.sub}</span></span></button>`;}
+function warmSection(){
+  return `<div class="sgrid2">${['pre','quick','cool'].map(stretchCard).join('')}</div>
+  <button class="lessonbtn" data-act="warm-lesson" style="--uc:#2FD4D4"><span class="lb-i">i</span><span><b>${WARM_LESSON.t}</b><span>Tap for why and how to warm up</span></span></button>
+  <div class="sgrid2">${WARM_IDS.map(id=>exCard(id)).join('')}</div>`;
+}
+const tileHTML=k=>{const [v,p,t,d,c,i]=TILES[k];return `<button class="tile" data-act="tool" data-k="${k}" style="--uc:${c}"><span class="tico">${ico(i)}</span><b>${t}</b><span>${d}</span></button>`;};
+const tilesOf=g=>TILES.map((t,k)=>t[6]===g?tileHTML(k):'').join('');
+function warmLessonSheet(){const L=WARM_LESSON;openSheet(`<span class="kicker">Finger warm-ups</span><h2>${L.t}</h2><p class="analogy">${L.a}</p><span class="eyebrow">Try this with the guitar in your lap</span><ol class="stack" style="gap:6px;padding-left:1.2em;margin:0">${L.h.map(x=>`<li>${x}</li>`).join('')}</ol>
+  <div class="row"><button class="pbtn go big" data-act="ex-open" data-id="wu-spider5">${ico('play')}Start with Spider at fret 5</button></div>`);}
+function renderWorkout(){
+  ensureToday();
+  const plan=todayPlan(),done=state.today.done,nd=plan.filter(p=>done[p.k]).length,total=plan.reduce((a,p)=>a+p.min,0),next=plan.find(p=>!done[p.k]);
+  const d=new Date(),strip=[];for(let i=13;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);const k=dkey(x);strip.push(`<i class="${state.days[k]?'on':''}${i===0?' today':''}" title="${k}${state.days[k]?' · '+state.days[k]+' min':''}"></i>`);}
+  const lvName={1:'Level 1 · Open chords',2:'Level 2 · Colour chords',3:'Level 3 · Barre chords'}[state.settings.level];
+  const lenMin=l=>{const o=state.settings.sessLen;state.settings.sessLen=l;const m=todayPlan().reduce((a,p)=>a+p.min,0);state.settings.sessLen=o;return m;};
+  $('#v-workout').innerHTML=`
+  <div class="wohero">${woRing(nd,plan.length)}
+    <div class="hero-txt"><span class="kicker">${d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</span><h1>Today’s workout</h1><p>${total} min · ${plan.length} steps · ${lvName}</p></div></div>
+  ${next?`<button class="pbtn go big wide" data-act="wo-open" data-k="${next.k}">${ico('play')}${nd?'Continue':'Start'}: ${next.short||next.t}</button>`
+    :`<div class="ycard wodone"><h2>${ico('check')} All done for today</h2><p>Every step is ticked. Your streak is safe; come back tomorrow for a fresh workout.</p></div>`}
+  <div class="wolen">${seg('sess-len',[['short',`Short<small>${lenMin('short')} min</small>`],['std',`Standard<small>${lenMin('std')} min</small>`],['long',`Long<small>${lenMin('long')} min</small>`]],state.settings.sessLen||'std','Workout length')}</div>
+  <ol class="wosteps">${plan.map(p=>{const [ic,c]=STEP_LOOK[p.k]||['notes','#4DA3FF'],isD=!!done[p.k];return `<li class="${isD?'done':''}${p===next?' next':''}" style="--uc:${c}">
+    <button class="wocheck" data-act="check" data-k="${p.k}" aria-pressed="${isD}" aria-label="Mark ${esc(p.t)} done">${IC.check}</button>
+    <button class="worow" data-act="wo-open" data-k="${p.k}"><span class="sthumb sm">${ico(ic)}</span><span class="smeta"><b>${p.t}</b><span>${p.min} min · ${p.d}</span>${p.why?`<span class="why">${p.why}</span>`:''}</span>${p===next?'<span class="upnext">Up next</span>':''}</button></li>`;}).join('')}</ol>
+  <p class="note">Steps tick themselves when you finish a stretch or warm-up, or spend a while in a drill opened from here. Tap a circle to tick one yourself.</p>
+  <div class="ycard"><div class="days" aria-label="Last 14 days">${strip.join('')}</div><p class="note">Last 14 days. A filled square is a day you practised five minutes or more.</p></div>
+  <section class="stack" style="gap:10px"><h2>Warm up and stretch</h2>${warmSection()}</section>
+  <section class="stack" style="gap:10px"><h2>Drills</h2><div class="tiles">${tilesOf('drill')}</div></section>
+  <div class="ycard"><span class="kicker">How the workout is built</span>
+    <p>Like a gym session: stretch, warm up with light weights, lift the heavy ones (the chord of the day, changes, strumming), then cool down. The plan watches your results, so the blue lines say why a step was picked.</p>
+    <p class="note">High action tip: press just behind the fret wire with the lightest touch that rings clean, and rest the hand for a minute every 10 to 15 minutes. Sore fingertips are normal for the first few weeks; sharp pain or numbness means stop for the day.</p></div>`;
+}
+
 /* ---------------- routing + events ---------------- */
 let VIEW='home';
-const RENDER={home:renderHome,songbook:renderSongbook,practice:renderPractice,me:renderMe,rec:renderRecView,today:renderHome,chords:renderChords,scales:renderScales,neck:renderNeck,songs:renderSongs,drills:renderDrills,ear:renderEar,learn:renderLearn};
+const RENDER={home:renderHome,workout:renderWorkout,songbook:renderSongbook,practice:renderPractice,me:renderMe,rec:renderRecView,today:renderWorkout,chords:renderChords,scales:renderScales,neck:renderNeck,songs:renderSongs,drills:renderDrills,ear:renderEar,learn:renderLearn};
 function renderView(v){RENDER[v]();}
 function show(v,keepScroll){
-  if(v==='today')v='home';
+  if(v==='today')v='workout';
   if(!RENDER[v])v='home';
   if(v!==VIEW)stopRun();
+  if(v==='workout'&&WO){ensureToday();if(Date.now()-WO.t0>=45000&&!state.today.done[WO.k]){state.today.done[WO.k]=true;save();setTimeout(()=>toast('Step ticked off. On to the next one.'),250);}WO=null;}
+  else if(!TOOL_TAB[v])WO=null;
+  if(!TOOL_TAB[v])TOOL_FROM=null;
   if(v!=='ear')tuneStop();
   VIEW=v;
   $$('[data-view]').forEach(s=>{const on=s.dataset.view===v;s.hidden=!on;if(!on)s.innerHTML='';});
-  const tab=TOOL_TAB[v]||v;$$('nav [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===tab?'page':'false'));
+  const tab=TOOL_TAB[v]?(TOOL_FROM||TOOL_TAB[v]):v;$$('nav [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===tab?'page':'false'));
   renderView(v);updTop();
   if(location.hash.slice(1)!==v){try{history.replaceState(null,'','#'+v);}catch(e){location.hash=v;}}
   if(!keepScroll)window.scrollTo(0,0);
@@ -2630,6 +2955,7 @@ function go(v,p){
   if(v==='drills'){if(p.panel)DR.panel=p.panel;if(p.pat)ST.pat=p.pat;if(p.prog)PG.prog=p.prog;if(p.key!=null)PG.key=p.key;if(p.a){CH.a=p.a;CH.b=p.b;CH.phase='idle';}if(p.set)RS.set=p.set.slice();if(p.per)RS.per=p.per;if(p.bpm)RS.bpm=p.bpm;}
   if(v==='ear'){if(p.panel)EAR.panel=p.panel;if(p.nfStr){EAR.nfStr=p.nfStr;EAR.nf=null;}}
   if(v==='songs')JM.fromPath=p.fromPath||null;
+  if(TOOL_TAB[v])TOOL_FROM=p.from||(TOOL_TAB[VIEW]?TOOL_FROM:null);
   if(TOOL_TAB[v]&&VIEW!==v){try{history.pushState({tool:v},'','#'+v);}catch(e){}}
   show(v);
 }
@@ -2656,7 +2982,7 @@ const SEG={
  ear:v=>{tuneStop();stopRun();EAR.panel=v;renderEar();},
  'tune-rep':v=>{tuneStop();if(v==='1'){if(EAR.tuneS<0)EAR.tuneS=0;tunePlay(EAR.tuneS);EAR.rep=setInterval(()=>tunePlay(EAR.tuneS),2500);}renderEar();},
  'nf-str':v=>{EAR.nfStr=v;EAR.nf=null;renderEar();},
- 'sess-len':v=>{state.settings.sessLen=v;save();renderToday();},
+ 'sess-len':v=>{state.settings.sessLen=v;save();renderView(VIEW);},
  'ln-panel':v=>{LN.panel=v;renderLearn();window.scrollTo(0,0);},
  'p-mode':v=>{plStop();plSet(PL.ex,v);plChrome();plHelp(true);plDraw();},
  'p-speed':v=>{PL.speed=+v;if(PL.run&&PL.mode==='play'){const now=A.ctx.currentTime;PL.realStart=now-PL.t/PL.speed;PL.winS=Math.max(0.1,Math.min(0.2,0.45*spbOf()/PL.speed))*PL.speed;}$$('[data-seg="p-speed"]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===PL.speed)));},
@@ -2693,9 +3019,8 @@ document.addEventListener('click',e=>{
   const act=el.dataset.act;
   switch(act){
    case 'settings':toggleSettings();break;
-   case 'check':{ensureToday();const k=el.dataset.k;state.today.done[k]=!state.today.done[k];save();renderToday();break;}
-   case 'open':{const p=todayPlan().find(x=>x.k===el.dataset.k);go(p.go[0],p.go[1]);break;}
-   case 'log':{ensureToday();const m=todayPlan().filter(p=>state.today.done[p.k]).reduce((a,p)=>a+p.min,0);if(m){state.days[state.today.d]=Math.max(m,state.days[state.today.d]||0);save();renderToday();}break;}
+   case 'check':{ensureToday();const k=el.dataset.k;state.today.done[k]=!state.today.done[k];save();renderView(VIEW);break;}
+   case 'open':openStep(el.dataset.k);break;
    case 'chord':stopRun();CS.sel=el.dataset.n;renderChords();A.init();A.strum(capF(chordBy(CS.sel).f),A.now());break;
    case 'strum':if(CK.on)stopRun();A.init();A.strum(capF(curChord().f),A.now());break;
    case 'arp':if(CK.on)stopRun();A.init();A.arp(capF(curChord().f),A.now());break;
@@ -2735,7 +3060,17 @@ document.addEventListener('click',e=>{
    case 'sheet-close':closeSheet();break;
    case 'tool':{closeSheet();if(el.dataset.k!=null){const t=TILES[+el.dataset.k];go(t[0],{...t[1]});}else go(el.dataset.v,{panel:el.dataset.p});break;}
    case 'tool-item':{const ti=toolItem(el.dataset.id);closeSheet();go(ti.params[0],{...ti.params[1],fromPath:ti.id});break;}
-   case 'back':if(history.state&&history.state.tool)history.back();else show(TOOL_TAB[VIEW]||'home');break;
+   case 'back':if(history.state&&history.state.tool)history.back();else show(TOOL_FROM||TOOL_TAB[VIEW]||'home');break;
+   case 'wo-open':openStep(el.dataset.k);break;
+   case 'sx-open':openStretch(el.dataset.r);break;
+   case 'sx-start':sxStart();break;
+   case 'sx-toggle':sxToggle();break;
+   case 'sx-prev':if(SX.running){SX.paused=false;sxEnter(SX.el<2&&SX.phase==='prep'?SX.i-1:SX.i);}break;
+   case 'sx-next':if(SX.running){SX.paused=false;if(SX.i+1<SX.segs.length)sxEnter(SX.i+1);else sxFinish();}break;
+   case 'sx-close':sxClose();break;
+   case 'sx-step':sxClose();openStepLater(el.dataset.k);break;
+   case 'sx-voice':{state.settings.voice=!sxVoice();save();el.setAttribute('aria-pressed',String(sxVoice()));if(!sxVoice()){try{speechSynthesis.cancel();}catch(e){}}toast(sxVoice()?'Voice cues on.':'Voice cues off. Beeps still mark each change.');break;}
+   case 'warm-lesson':warmLessonSheet();break;
    case 'go-me':go('me');break;
    case 'cal-open':toggleSettings(true);break;
    case 'p-close':plClose();break;
@@ -2743,7 +3078,8 @@ document.addEventListener('click',e=>{
    case 'p-restart':plStop();plSet(PL.ex,PL.mode);plChrome();plHelp(true);plDraw();break;
    case 'p-retry':plStop();plSet(PL.ex,PL.mode);plChrome();plHelp(true);plStart();break;
    case 'p-practice':case 'p-playmode':plStop();plSet(PL.ex,act==='p-practice'?'practice':'play');plChrome();plHelp(true);plDraw();break;
-   case 'p-next':{const id=el.dataset.id;if(EX[id]){plStop();plSet(EX[id]);plChrome();plHelp(true);plDraw();}else{plClose();exSheet(id);}break;}
+   case 'p-step':plClose();openStepLater(el.dataset.k);break;
+   case 'p-next':{const id=el.dataset.id;if(EX[id]){plStop();PL.wk=null;plSet(EX[id]);plChrome();plHelp(true);plDraw();}else{plClose();exSheet(id);}break;}
    case 'p-click':PL.click=!PL.click;el.setAttribute('aria-pressed',String(PL.click));break;
    case 'p-hear':{const ev=PL.wait||PL.evs.find(x=>!x.res);if(ev){A.init();playEv(ev,A.now());PL.ignoreUntil=A.ctx.currentTime+1.4;}break;}
    case 'welcomed':state.welcomed=true;save();renderView(VIEW);break;
@@ -2831,11 +3167,12 @@ document.addEventListener('input',e=>{
 document.addEventListener('keydown',e=>{
   if(!$('#player').hidden&&e.code==='Space'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();if(!PL.run)plStart();else if(PL.paused)plResume();else plPause();return;}
   if(e.key==='Escape'&&!$('#sheet').hidden){closeSheet();return;}
+  if(!$('#stretch').hidden&&e.code==='Space'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();SX.running?sxToggle():sxStart();return;}
   if(e.code!=='Space'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
   if(VIEW==='scales'&&SC.running&&SC.mode==='wait'){e.preventDefault();scNext();}
   else if(VIEW==='drills'&&CH.phase==='go'){e.preventDefault();CH.count++;$('#ch-count').textContent=CH.count;}
 });
-window.addEventListener('popstate',()=>{if(!$('#player').hidden)plClose(true);});
+window.addEventListener('popstate',()=>{if(!$('#player').hidden)plClose(true);if(!$('#stretch').hidden)sxClose(true);});
 window.addEventListener('resize',()=>{if(!$('#player').hidden){plResize();plDraw();}});
 window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==VIEW&&RENDER[v])show(v);});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Run.stop)Wake.on();});
@@ -2850,7 +3187,7 @@ Sync.init();
 <div id="updbar" hidden role="status"><span id="updt">A new version is ready.</span><button id="updb" type="button">Update</button></div>
 <script>
 (function(){
-var APP_VERSION='1.4',deferred=null,bar=document.getElementById('updbar');
+var APP_VERSION='1.5',deferred=null,bar=document.getElementById('updbar');
 function msg(t){var e=document.getElementById('pwa-msg');if(e)e.textContent=t;}
 function hardUpdate(){var p=[];
  if('serviceWorker' in navigator)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));
