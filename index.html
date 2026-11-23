@@ -381,6 +381,29 @@ nav button[aria-current="page"]{color:var(--go)!important}
 .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 .callout{border-left-color:var(--blue)}
 .sheet{font-weight:600}
+.sheet-card>*{flex-shrink:0}
+.lsfig.fbwrap svg{height:auto;min-height:120px}
+.lnode .ncirc{width:52px;height:52px;margin:7px;border-style:dashed;border-width:3px}.lnode .ncirc .ico{width:24px;height:24px}
+.lnode.done .ncirc{border-style:solid}
+.ltag{font:900 .66rem var(--f-display);text-transform:uppercase;letter-spacing:.07em;color:var(--uc)}
+.hearrow{flex-wrap:wrap;gap:8px}.hearrow .pbtn{min-height:40px}
+.lsfig{margin:2px 0}
+.tabfig{font:600 .92rem/1.35 'JetBrains Mono',ui-monospace,monospace;background:var(--surface-2);border-radius:12px;padding:12px 14px;margin:0;overflow-x:auto;color:#DCE6FF}
+.strumfig{background:var(--surface-2);border-radius:12px;padding:10px 12px}.strumfig>b{font-size:.85rem}
+.sgridf{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px 4px;margin-top:6px;text-align:center}
+.sgridf .c{font:800 .8rem 'JetBrains Mono',monospace;color:var(--muted)}.sgridf .a{font:900 1.35rem var(--f-display);color:var(--go)}.sgridf .a.rest{color:var(--star-off)}
+.pimafig{display:flex;flex-direction:column;gap:4px;background:var(--surface-2);border-radius:12px;padding:10px 12px}
+.pimafig>div{display:grid;grid-template-columns:28px 34px 1fr;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.pimafig>div:last-child{border-bottom:0}.pimafig .ps{font:800 .9rem 'JetBrains Mono',monospace;color:var(--muted)}
+.pimafig .pl{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:900 1rem var(--f-display);color:#0B1126;background:#B8E35A}
+.pimafig .pl-i{background:#4DA3FF}.pimafig .pl-m{background:#FFCB47}.pimafig .pl-a{background:#FF5C7A}
+.tblwrap{overflow-x:auto}.numtbl{border-collapse:collapse;width:100%;font-weight:800}.numtbl th,.numtbl td{padding:7px 10px;text-align:center;border-bottom:1px solid var(--line)}.numtbl thead th{color:var(--muted);font-size:.8rem}.numtbl tbody th{color:var(--gold)}
+.lsquiz{background:var(--surface-2);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.qopts{display:flex;flex-direction:column;gap:6px}
+.qopt{text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:10px 12px;font-weight:800;min-height:44px}
+.qopt.right{border-color:var(--go);background:color-mix(in srgb,var(--go) 18%,var(--surface))}.qopt.wrong{border-color:#FF5C7A;background:color-mix(in srgb,#FF5C7A 14%,var(--surface))}
+.qfb{margin:0}.qfb.ok b{color:var(--go)}.qfb.no b{color:#FF8DA1}
+.sheet-actions .pbtn small{display:block;font-size:.72rem;font-weight:700;opacity:.85}
 /* ===== v1.5 workout, warm-ups, stretches ===== */
 .wide{width:100%}
 .wohero{display:flex;align-items:center;gap:16px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#0F4A3C 0%,#141C3A 75%);border:1px solid rgba(46,229,143,.35);box-shadow:0 14px 40px rgba(0,0,0,.3)}
@@ -1981,9 +2004,11 @@ function renderChanges(){
   const pairs=[].concat(...[1,2,3].filter(l=>l<=state.settings.level).map(l=>PAIRS[l]));
   const opt=sel=>CHORDS.map(c=>`<option value="${c.n}"${c.n===sel?' selected':''}>${label(c.n)}</option>`).join('');
   const C=2*Math.PI*46;
+  const pti=CH.fromPath&&toolItem(CH.fromPath),pgoal=pti&&pairKey(pti.params[1].a,pti.params[1].b)===pairKey(CH.a,CH.b)?pti.goal:null;
   $('#drill-body').innerHTML=`
   <div class="cols">
     <div class="card stack">
+      ${pgoal?`<div class="callout"><p class="note"><b>Path drill:</b> ${pgoal[0]} clean changes earn one star, ${pgoal[1]} two, ${pgoal[2]} three. Save your score after the minute.</p></div>`:''}
       <div class="row" style="justify-content:center;gap:24px">
         <div style="width:110px">${chordSVG(chordBy(CH.a))}<div class="cname" style="font-size:1.6rem;text-align:center">${label(CH.a)}</div></div>
         <span class="muted" style="font:800 1.6rem var(--f-display)">↔</span>
@@ -2198,7 +2223,7 @@ const LN={panel:'lessons'};
 function renderLearn(){
   $('#v-learn').innerHTML=`
   <div><span class="eyebrow">Learn by analogy</span><h1>Ideas you can feel in your hands</h1><p class="muted" style="margin-top:6px;max-width:62ch">Each card gives a picture to hang the idea on, then a short hands-on exercise with the guitar in your lap. “Try it” opens the exact drill.</p></div>
-  <div class="lessons">${LESSONS.map((l,i)=>`
+  ${pathLessonsHTML()}<h2 style="margin-top:8px">More ideas</h2><div class="lessons">${LESSONS.map((l,i)=>`
     <article class="card lesson">
       <span class="lnum">Lesson ${String(i+1).padStart(2,'0')}</span>
       <h2>${l.t}</h2>
@@ -2343,53 +2368,224 @@ const MARY=mel([B4,A3,G3,A3,B4,B4,nd(B4,2), A3,A3,nd(A3,2), B4,D4,nd(D4,2), B4,A
 
 const EX={};
 function defEx(o){o.events=o.events.slice().sort((a,b)=>a.b-b.b);o.ts=o.ts||4;o.len=Math.max(...o.events.map(e=>e.b+e.d));EX[o.id]=o;return o.id;}
+/* ---------- v1.6 path content: lessons inside the path, more drills ---------- */
+IC.book='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5c3-1.6 6.3-1.6 9.5.8 3.2-2.4 6.5-2.4 9.5-.8v13.5c-3-1.6-6.3-1.6-9.5.8-3.2-2.4-6.5-2.4-9.5-.8z"/><path d="M12 6.3v13.5"/></svg>';
+IC.timer='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2.2M9.5 2.5h5M12 2.5V6"/></svg>';
+const LSN={};
+function lesson(o){o.lesson=true;LSN[o.id]=o;return o;}
+function strumSeq(pat,chs,reps){const P=patBy(pat),ev=[];let bar=0;for(let r=0;r<reps;r++)chs.forEach(n=>{const c=chordBy(n);[...P.g].forEach((g,i)=>{if(g!=='.')ev.push({k:'s',b:bar*P.beats+i/2,d:.5,dir:g,name:c.n,f:c.f,shape:c});});bar++;});return ev;}
+function nat2(s){const out=[];for(let f=0;f<=12;f++)if(SHARP[pc(OPEN[s]+f)].length===1)out.push({s,f,lab:NN(s,f)});return out;}
+const PIMA={Am:[[1,0],[3,2],[4,1],[5,0]],C:[[1,3],[3,0],[4,1],[5,0]],D:[[2,0],[3,2],[4,3],[5,2]],Fmaj7:[[2,3],[3,2],[4,1],[5,0]],E:[[0,0],[3,1],[4,0],[5,0]],G:[[0,3],[3,0],[4,0],[5,3]]};
+const pimaBar=(ch,order='pima',d=1)=>[...order].map(l=>{const k={p:0,i:1,m:2,a:3}[l],[s,f]=PIMA[ch][k];return [s,f,d,l];});
+const SMALLF={n:'F (small)',label:'F (small)',f:[-1,-1,3,2,1,1],fi:[0,0,3,2,1,1]};
+const aMin=r=>shapesFor(r,'min').find(x=>x.shape==='A');
+const JINGLE=mel([B4,B4,nd(B4,2), B4,B4,nd(B4,2), B4,D4,nd(G3,1.5),nd(A3,.5), nd(B4,4), C4,C4,nd(C4,1.5),nd(C4,.5), C4,B4,B4,nd(B4,.5),nd(B4,.5), B4,A3,A3,B4, nd(A3,2),nd(D4,2),
+  B4,B4,nd(B4,2), B4,B4,nd(B4,2), B4,D4,nd(G3,1.5),nd(A3,.5), nd(B4,4), C4,C4,nd(C4,1.5),nd(C4,.5), C4,B4,B4,nd(B4,.5),nd(B4,.5), D4,D4,C4,A3, nd(G3,4)]);
+const chTool=(id,a,b,goal,sub)=>({tool:'changes',id,title:`One-minute changes: ${label(a)} ↔ ${label(b)}`,sub:sub||'How many clean changes can you make in 60 seconds?',goal,params:['drills',{panel:'changes',a,b}]});
+
 const UNITS=[
  {id:'u1',title:'First notes',color:'#4DA3FF',lesson:{t:'The neck is a sideways piano',a:'Every fret is one piano key. Each string is a strip of the same keyboard, starting from a different note.',h:['Pluck each open string, thickest to thinnest: E A D G B E.','Press just behind a fret, not on top of it, with your fingertip.','In the play screen, notes slide toward the white line. Pluck as each one reaches it.']},
   items:[
+   lesson({id:'l-hold',title:'Holding the guitar and pick',
+     a:'Hold the pick like a key you’re turning in a lock: the pad of your thumb flat on top, the side of your curled index finger underneath, and only a few millimetres of tip showing.',
+     b:'Sit up straight and rest the guitar’s waist on your right thigh (left thigh if you play left-handed). The neck points slightly upward. Your fretting thumb sits behind the neck, roughly behind your middle finger.',
+     fig:{notes:[{s:5,f:1,label:'F'}],from:0,to:4},
+     h:['Hold the pick and brush across all six open strings. Only the tip should touch them.','Press the thinnest string at fret 1 with your index fingertip, just behind the fret wire. Pick it: it should ring, not buzz.','Slide the finger to the middle of the fret space and pick again. Hear the buzz? That’s why you press just behind the wire.'],
+     q:{q:'Where should your fingertip press the string?',o:['On top of the metal fret wire','Just behind the fret wire','Exactly halfway between two frets'],a:1,why:'Just behind the wire needs the least pressure for a clean note. That matters even more on a guitar with high action.'}}),
    defEx({id:'open',title:'Open strings',sub:'Pluck each string, thickest to thinnest and back',type:'notes',bpm:70,mode:'practice',events:mel([[0,0,2],[1,0,2],[2,0,2],[3,0,2],[4,0,2],[5,0,2],[4,0,2],[3,0,2],[2,0,2],[1,0,2],[0,0,4]])}),
    defEx({id:'hi-e',title:'First frets',sub:'E, F and G on the thinnest string',type:'notes',bpm:70,events:mel([[5,0],[5,1],[5,3],[5,1],[5,0],[5,1],[5,3,2],[5,3],[5,1],[5,0],[5,1],[5,0,4]])}),
+   defEx({id:'low-e',title:'Bass notes',sub:'E, F and G on the thickest string',type:'notes',bpm:70,tip:'Same frets as the thinnest string, two octaves lower. Use your index on fret 1 and ring finger on fret 3.',events:mel([[0,0],[0,1],[0,3],[0,1],[0,0],[0,1],[0,3,2],[0,3],[0,1],[0,0],[0,1],[0,0,4]])}),
+   lesson({id:'l-tab',title:'Reading tab: a map of the strings',
+     a:'Tab is a map of the strings, like lanes on a motorway drawn from above. The top line is the thinnest string (high E), the bottom line the thickest. Each number tells you which fret to press; 0 means play the string open.',
+     b:'Read tab left to right, like text. Numbers stacked on top of each other are played together, as a chord.',
+     fig:{tab:'e|-----------0-1-3-|\nB|-----0-1-3-------|\nG|-0-2-------------|\nD|-----------------|\nA|-----------------|\nE|-----------------|'},
+     hear:[{t:'Hear this tab',notes:[[3,0],[3,2],[4,0],[4,1],[4,3],[5,0],[5,1],[5,3]]}],
+     h:['Play the tab slowly: G string open and fret 2, then the B string 0, 1, 3, then the top E 0, 1, 3.','Say the string name before each group: “G… B… E”.','Now play it backwards, right to left.'],
+     q:{q:'In tab, a 3 on the bottom line means…',o:['Fret 3 on the thickest string','Fret 3 on the thinnest string','Play three notes'],a:0,why:'The bottom line is the low E, the thickest string. Tab is flipped compared with what you see when you look down at the guitar.'}}),
    defEx({id:'spider',title:'Spider walk',sub:'One finger per fret, every string',type:'notes',bpm:70,events:seqEvs(positionNotes(0,'chrom',0),1,true)}),
+   defEx({id:'b-string',title:'Crossing strings',sub:'Up the B string, over to the top E and back',type:'notes',bpm:75,tip:'Keep the pick close to the strings as you cross. Small movements are fast movements.',events:mel([[4,0],[4,1],[4,3],[5,0],[5,1],[5,3,2],[5,1],[5,0],[4,3],[4,1],[4,0,2],[4,3],[5,0],[5,3],[5,1],[5,0,2],[4,3],[4,1],[4,0,4]])}),
    defEx({id:'ode',title:'Ode to Joy',sub:'Beethoven’s melody on the G and B strings',type:'notes',bpm:90,events:ODE}),
+   defEx({id:'jingle',title:'Jingle Bells',sub:'Traditional · the chorus on the G, B and E strings',type:'notes',bpm:100,events:JINGLE}),
    defEx({id:'twinkle',title:'Twinkle, Twinkle',sub:'Your first full tune',type:'notes',bpm:90,events:TWINKLE})]},
+
  {id:'u2',title:'First chords',color:'#39D98A',lesson:{t:'Chords are team photos',a:'Three or more notes stand together for one photo. In a major chord the middle note stands tall; in a minor chord it steps down a fret and the mood turns sad.',h:['Place the shape, then pick each string one at a time. Fix any buzz.','Lift all fingers a little and land the whole shape at once.','Strum when the chord block reaches the white line.']},
   items:[
+   lesson({id:'l-diagram',title:'Reading a chord diagram',
+     a:'A chord box is a photo of the neck standing upright and facing you. The vertical lines are strings (thickest on the left), the horizontal lines are frets, and the dots show where your fingertips go.',
+     b:'An O above a string means play it open; an X means don’t play it. The number in a dot is the finger: 1 index, 2 middle, 3 ring, 4 little finger.',
+     fig:{chords:['Em','C','D']},
+     h:['Find Em: two dots, fingers 2 and 3, and all six strings ring.','In C, the X over the left string means skip the low E. Start the strum on the A string.','In D, strum only the four thinnest strings.'],
+     q:{q:'An X above a string means…',o:['Press it at fret 10','Don’t play that string','Play it extra hard'],a:1,why:'X means that string stays silent: skip it with your strum.'}}),
    defEx({id:'em',title:'Em, your first chord',sub:'Two fingers, all six strings',type:'chords',bpm:70,mode:'practice',events:chordEvs(rep(['Em'],6),4)}),
    defEx({id:'em-am',title:'Em and Am',sub:'Same shape, moved over one string',type:'chords',bpm:70,events:chordEvs(rep(['Em','Am'],4),4)}),
+   lesson({id:'l-majmin',title:'Major or minor: sunny or cloudy',
+     a:'Major and minor are the same day in two kinds of weather. Move one note down a single fret and the sun goes behind a cloud.',
+     b:'E major and E minor differ by exactly one finger: the index on the G string at fret 1. Lift it and E turns into Em.',
+     fig:{chords:['E','Em']},
+     hear:[{t:'E major',chord:'E'},{t:'E minor',chord:'Em'},{t:'A major',chord:'A'},{t:'A minor',chord:'Am'}],
+     h:['Play E and let it ring. Lift only your index finger and strum again: that’s Em.','Go back and forth four times and say “sunny… cloudy…” out loud.','Use the Hear buttons with your eyes closed. Can you name the weather?'],
+     q:{q:'To turn E into Em, you…',o:['Lift the index finger off the G string','Add a finger on the B string','Move the whole shape up a fret'],a:0,why:'E has G♯ on the G string. Lifting the finger leaves the open G, the minor third.'}}),
+   defEx({id:'e-em',title:'E and Em',sub:'One finger, two moods',type:'chords',bpm:70,events:chordEvs(rep(['E','Em'],4),4)}),
    defEx({id:'c-g',title:'C and G',sub:'The two most common chords in pop',type:'chords',bpm:70,events:chordEvs(rep(['C','G'],4),4)}),
+   lesson({id:'l-anchor',title:'Anchor fingers: a pivot foot',
+     a:'In basketball you keep one foot planted and pivot around it. In chord changes, a finger that stays on the same string and fret is your planted foot.',
+     b:'Am to C keeps two fingers down: the index on the B string at fret 1 and the middle on the D string at fret 2. Only the ring finger moves, from the G string to fret 3 on the A string.',
+     fig:{chords:['Am','C']},
+     h:['Hold Am. Without lifting the index and middle fingers, move the ring finger to the A string, fret 3. That’s C.','Go back and forth slowly, ten times, watching only the ring finger.','G to D has no anchor. Lift all fingers together, a hair above the strings, and land them as one block.'],
+     q:{q:'Changing from Am to C, which finger moves?',o:['Index','Middle','Ring'],a:2,why:'Index and middle are anchors; only the ring finger travels.'}}),
+   defEx({id:'am-c',title:'Am and C',sub:'Two fingers stay put',type:'chords',bpm:70,events:chordEvs(rep(['Am','C'],4),4)}),
    defEx({id:'g-d',title:'G and D',sub:'Watch the third finger travel',type:'chords',bpm:70,events:chordEvs(rep(['G','D'],4),4)}),
+   defEx({id:'d-a',title:'D and A',sub:'From a triangle to three fingers in a row',type:'chords',bpm:70,events:chordEvs(rep(['D','A'],4),4)}),
+   chTool('ch-c-g','C','G',[12,20,30]),
    defEx({id:'gcd',title:'G, C and D',sub:'Three chords that play thousands of songs',type:'chords',bpm:75,events:chordEvs(rep(['G','C','D','G'],2),4)})]},
+
  {id:'u3',title:'Strumming',color:'#FF9B45',lesson:{t:'Strumming is a pendulum',a:'Your strumming hand swings down and up on every beat like a clock pendulum, even when it doesn’t touch the strings.',h:['Downs land on the beats, ups land between them.','Keep the swing going through rests: just miss the strings.','Mute the strings with your fretting hand at first so you can focus on rhythm.']},
   items:[
+   lesson({id:'l-count',title:'Counting: footsteps and the air between',
+     a:'Beats are footsteps. The “and” between them is the moment your foot is in the air. Downstrums land on the footsteps, upstrums in the air.',
+     b:'Count “1 and 2 and 3 and 4 and”. Downs on the numbers, ups on the “ands”. Your hand swings all the time, even when it skips the strings.',
+     fig:{strum:['du','folk']},
+     h:['Tap your foot and count out loud for one minute, no guitar.','Mute the strings with your fretting hand and strum down on every number.','Add the ups on the “ands”. Keep counting out loud.'],
+     q:{q:'In down-ups, the upstrum lands…',o:['On the numbers','On the “ands”','Only on beat 4'],a:1,why:'The hand goes down on the beat and comes back up between beats, like a pendulum.'}}),
    defEx({id:'s-downs',title:'Downs on the beat',sub:'Em, one strum per beat',type:'strum',bpm:70,events:strumEvs('downs','Em',4)}),
    defEx({id:'s-du',title:'Down-ups',sub:'G, down on the beat, up in between',type:'strum',bpm:70,events:strumEvs('du','G',4)}),
    defEx({id:'s-folk',title:'The folk strum',sub:'C, D · D U · U D U',type:'strum',bpm:70,events:strumEvs('folk','C',4)}),
+   lesson({id:'l-pass',title:'The free pass: let the last strum go',
+     a:'A relay runner eases off as the baton changes hands. The last upstrum before a chord change is your hand-over: lift the fingers early and strum the open strings. Nobody notices.',
+     b:'Keep the strumming hand swinging no matter what. A slightly late chord is far less noticeable than a rhythm that stops.',
+     fig:{strum:['du']},
+     h:['Strum G with down-ups. On the last “and” of the bar, lift your fingers and head for C while the hand keeps swinging.','Land C exactly on beat 1 of the next bar.','If you’re late, keep strumming anyway. The rhythm is the boss.'],
+     q:{q:'What should never stop when you change chords?',o:['Your strumming hand','Your fretting hand','Your foot tapping'],a:0,why:'The rhythm carries the song. An early lift with open strings sounds fine; a stopped hand doesn’t.'}}),
+   defEx({id:'s-change',title:'Strum and change',sub:'Down-ups on G, then C, one bar each',type:'strum',bpm:65,events:strumSeq('du',['G','C'],2)}),
    defEx({id:'pop4',title:'The Pop four',sub:'G, D, Em, C: one bar each',type:'chords',bpm:80,events:chordEvs(rep(['G','D','Em','C'],2),4)}),
-   defEx({id:'three-d',title:'Three-chord trick',sub:'D, G, A in the key of D',type:'chords',bpm:80,events:chordEvs(rep(['D','G','A','D'],2),4)})]},
- {id:'u4',title:'Scales and soloing',color:'#FF5C7A',lesson:{t:'A scale is a staircase',a:'The pentatonic scale is five stepping stones across a river: every one is safe to stand on, so whatever you play sounds right over the song.',h:['Use one finger per fret in each box.','Start and end on the root, the gold note: it feels like home.','When it’s easy, jam over the band and land on the teal notes as chords change.']},
+   defEx({id:'s-rock',title:'Driving eighths',sub:'E, all downstrokes, two per beat',type:'strum',bpm:70,tip:'Keep the wrist loose and the strokes small. Lean a little harder on beats 2 and 4.',events:strumEvs('rock','E',4)}),
+   defEx({id:'s-waltz',title:'Waltz time',sub:'G, C, D, G in 3/4: one, two, three',type:'strum',bpm:80,ts:3,tip:'Three beats to a bar. Make beat 1 the strongest strum.',events:strumSeq('waltz',['G','C','D','G'],2)}),
+   defEx({id:'three-d',title:'Three-chord trick',sub:'D, G, A in the key of D',type:'chords',bpm:80,events:chordEvs(rep(['D','G','A','D'],2),4)}),
+   defEx({id:'s-folkprog',title:'Folk strum through four chords',sub:'G, Em, C, D with D · D U · U D U',type:'strum',bpm:65,events:strumSeq('folk',['G','Em','C','D'],2)})]},
+
+ {id:'u4',title:'Fingerpicking',color:'#B8E35A',lesson:{t:'Fingers are a small band',a:'Fingerpicking turns one hand into a little band: the thumb is the bass player on the three thick strings, and three fingers are the singers on the G, B and high E strings.',h:['Rest the thumb on the A string and three fingers on G, B and E before you start.','Pluck with the fingertips, moving from the knuckle, not the wrist.','Hold the whole chord down and let every note ring into the next.']},
   items:[
+   lesson({id:'l-pima',title:'p, i, m, a: who plays which string',
+     a:'Your picking hand is a small band. The thumb (p) is the bass player and covers the three thick strings. Index (i), middle (m) and ring (a) are the singers on the G, B and high E strings.',
+     b:'The letters come from Spanish: pulgar, índice, medio, anular. Pluck upward toward your palm with the fingertips; the thumb pushes down and slightly forward.',
+     fig:{pima:true},
+     hear:[{t:'Hear p-i-m-a on C',notes:PIMA.C}],
+     h:['Rest the thumb on the A string and i, m, a on the G, B and E strings.','Pluck them in order: p, i, m, a. Slowly, letting each one ring.','Now hold a C chord and do the same. You just played an arpeggio.'],
+     q:{q:'Which finger plays the B string?',o:['Thumb (p)','Index (i)','Middle (m)'],a:2,why:'Index takes G, middle takes B, ring takes high E. The thumb covers E, A and D.'}}),
+   defEx({id:'fp-thumb',title:'Thumb on the bass',sub:'Em, then Am: the thumb alternates two bass strings',type:'notes',bpm:70,icon:'notes',tip:'Hold the chord the whole time. Only the thumb plays; rest the fingers on the G, B and E strings.',
+     events:mel(rep([[0,0,1,'p'],[1,2,1,'p']],4).concat(rep([[1,0,1,'p'],[2,2,1,'p']],4)))}),
+   defEx({id:'fp-pima-c',title:'p-i-m-a on C and G',sub:'Thumb, then index, middle, ring',type:'notes',bpm:65,tip:'The letter above each note is the finger to use. Hold the chord and let the strings ring.',
+     events:mel(rep(pimaBar('C'),2).concat(rep(pimaBar('G'),2)))}),
+   lesson({id:'l-letring',title:'Let it ring: a wind chime',
+     a:'A wind chime keeps every note ringing under the next one. In fingerpicking, hold the whole chord down and pick one string at a time so the notes overlap into a shimmer.',
+     b:'Keep your fretting fingers arched so no fingertip leans on the string next to it. A touched string stops ringing and breaks the chime.',
+     hear:[{t:'Hear an Am arpeggio',notes:PIMA.Am.concat([PIMA.Am[2],PIMA.Am[1]])}],
+     h:['Hold Am and pick p, i, m, a. Listen: are all four notes still ringing at the end?','If one dies, find the finger leaning on it and arch that knuckle more.','Try it with your eyes closed and listen for the shimmer.'],
+     q:{q:'An arpeggio note dies too early. The likely cause?',o:['A fretting finger is touching that string','The thumb is too slow','The guitar is out of tune'],a:0,why:'A flat finger brushes the neighbouring string and stops it ringing. Arch the knuckles.'}}),
+   defEx({id:'fp-prog',title:'Arpeggios: C, Am, Fmaj7, G',sub:'p-i-m-a through a four-chord progression',type:'notes',bpm:70,tip:'Move the thumb to the root of each chord: A string for C and Am, D string for Fmaj7, low E for G.',
+     events:mel(rep([].concat(pimaBar('C'),pimaBar('Am'),pimaBar('Fmaj7'),pimaBar('G')),2))}),
+   defEx({id:'fp-ballad',title:'Rolling ballad in 3/4',sub:'Am, C, D, Fmaj7, E · p-i-m-a-m-i',type:'notes',bpm:60,ts:3,tip:'Six even notes per bar, like waves rolling in and out. Change chords only when the thumb comes round again.',
+     events:mel([].concat(...['Am','C','D','Fmaj7','Am','C','E','E'].map(c=>pimaBar(c,'pimami',.5))))})]},
+
+ {id:'u5',title:'Scales and soloing',color:'#FF5C7A',lesson:{t:'A scale is a staircase',a:'The pentatonic scale is five stepping stones across a river: every one is safe to stand on, so whatever you play sounds right over the song.',h:['Use one finger per fret in each box.','Start and end on the root, the gold note: it feels like home.','When it’s easy, jam over the band and land on the teal notes as chords change.']},
+  items:[
+   lesson({id:'l-root',title:'The root note: home base',
+     a:'Every scale has a home base, like the safe spot in a game of tag. The root is the note the scale is named after: start there, wander, and the music feels finished when you come back.',
+     b:'In the A minor pentatonic box at fret 5, the root A sits on the low E string at fret 5, the D string at fret 7 and the high E string at fret 5.',
+     fig:{notes:positionNotes(9,'minpent',0).map(n=>({s:n.s,f:n.f,label:SHARP[pc(n.m)]==='A'?'A':'•'})),from:4,to:9},
+     hear:[{t:'Phrase ending on A',notes:[[5,8],[5,5],[4,8],[4,5],[3,7],[2,7]]},{t:'Phrase ending on C',notes:[[3,7],[4,5],[4,8],[5,5],[5,8]]}],
+     h:['Play the box slowly and say “home” each time you hit an A.','Play the two phrases above. Hear how A sounds finished and C wants more?','While you’re learning, end every solo idea on the root.'],
+     q:{q:'Why end a phrase on the root?',o:['It’s the loudest note','It sounds finished, like arriving home','It’s the easiest to reach'],a:1,why:'The root is the tonal centre; landing on it releases the tension.'}}),
    defEx({id:'em-pent',title:'E minor pentatonic',sub:'Open position, up and down',type:'scale',bpm:70,events:seqEvs(positionNotes(4,'minpent',0),1,true)}),
    defEx({id:'am-pent',title:'A minor pentatonic',sub:'Box 1 at fret 5, the most-used solo shape',type:'scale',bpm:70,events:seqEvs(positionNotes(9,'minpent',0),1,true)}),
+   defEx({id:'am-lick',title:'Your first lick',sub:'A short A minor pentatonic phrase that lands on the root',type:'scale',bpm:70,tip:'Box 1 at fret 5. Index on fret 5, ring finger on 7, little finger on 8.',
+     events:mel([[5,8,1,'C'],[5,5,1,'A'],[4,8,1,'G'],[4,5,1,'E'],[3,7,2,'D'],[3,5,1,'C'],[3,7,1,'D'],[4,5,1,'E'],[4,8,1,'G'],[4,5,1,'E'],[3,7,1,'D'],[2,7,4,'A']])}),
+   lesson({id:'l-steps',title:'The major scale staircase',
+     a:'The major scale is a staircase with two short steps: whole, whole, half, whole, whole, whole, half.',
+     b:'A whole step is two frets, a half step one fret. On a single string you can see the stairs: on the thinnest string play frets 0, 2, 4, 5, 7, 9, 11, 12 and you’ve played E major. The short steps are 4 to 5 and 11 to 12.',
+     fig:{notes:[0,2,4,5,7,9,11,12].map(f=>({s:5,f,label:NN(5,f)})),from:0,to:12},
+     hear:[{t:'Hear the staircase',notes:[0,2,4,5,7,9,11,12].map(f=>[5,f])}],
+     h:['Play frets 0, 2, 4, 5, 7, 9, 11, 12 on the thinnest string and sing “do re mi” along.','Feel the two short steps: frets 4 to 5 and 11 to 12.','Now play C major in open position: the same staircase, folded across the strings.'],
+     q:{q:'How many frets is a whole step?',o:['One','Two','Three'],a:1,why:'A half step (semitone) is one fret; a whole step is two.'}}),
    defEx({id:'c-major',title:'C major scale',sub:'Do re mi in open position',type:'scale',bpm:70,events:seqEvs([[1,3],[2,0],[2,2],[2,3],[3,0],[3,2],[4,0],[4,1]].map(([s,f])=>({s,f,lab:NN(s,f)})),1,true)}),
+   defEx({id:'g-major',title:'G major scale',sub:'Open position, from the low E string',type:'scale',bpm:70,events:seqEvs([[0,3],[1,0],[1,2],[1,3],[2,0],[2,2],[2,4],[3,0]].map(([s,f])=>({s,f,lab:NN(s,f)})),1,true)}),
+   defEx({id:'e-blues',title:'E blues scale',sub:'Minor pentatonic plus the “blue note”',type:'scale',bpm:70,tip:'The blue note is the one-fret squeeze between the 4th and 5th. Pass through it; don’t stop on it.',events:seqEvs(positionNotes(4,'blues',0),1,true)}),
    {tool:'jam',id:'jam-am',title:'Jam with the band',sub:'A minor pentatonic over a backing band',params:['songs',{panel:'jam',key:9,prog:'minor',scale:'minpent'}]}]},
- {id:'u5',title:'Know the neck',color:'#FFCB47',lesson:{t:'The 12th fret is a mirror',a:'The neck repeats itself at fret 12, like a mirror at the double dots. And octaves are a chess knight’s move: two strings up, two frets up (three when you land on the B string).',h:['Say each note name out loud as you play it.','Learn the low E and A strings first: they hold every barre chord’s root.','Find a note by counting from a landmark: frets 5, 7 and 12.']},
+
+ {id:'u6',title:'Know the neck',color:'#FFCB47',lesson:{t:'The 12th fret is a mirror',a:'The neck repeats itself at fret 12, like a mirror at the double dots. And octaves are a chess knight’s move: two strings up, two frets up (three when you land on the B string).',h:['Say each note name out loud as you play it.','Learn the low E and A strings first: they hold every barre chord’s root.','Find a note by counting from a landmark: frets 5, 7 and 12.']},
   items:[
+   lesson({id:'l-landmarks',title:'Fret dots are street signs',
+     a:'The dots on the neck are street signs at frets 3, 5, 7, 9 and 12. You don’t memorise every house on a street; you find your way from the nearest sign.',
+     b:'On the low E string: fret 3 is G, 5 is A, 7 is B and 12 is E again. On the A string: 3 is C, 5 is D, 7 is E. Learn those and every other note is a fret or two away.',
+     fig:{notes:[[0,3],[0,5],[0,7],[0,12],[1,3],[1,5],[1,7],[1,12]].map(([s,f])=>({s,f,label:NN(s,f)})),from:0,to:12},
+     h:['Play G, A, B on the low E string (frets 3, 5, 7), saying the names.','Play C, D, E on the A string (frets 3, 5, 7).','Find F on the low E string: one fret below the G sign.'],
+     q:{q:'On the low E string, which note is at fret 5?',o:['G','A','C'],a:1,why:'Fret 3 is G, fret 5 is A, fret 7 is B.'}}),
    defEx({id:'e-names',title:'Notes on the low E',sub:'E F G A B C D E, with names',type:'neck',bpm:70,events:seqEvs(naturals(0),1,true)}),
    defEx({id:'a-names',title:'Notes on the A string',sub:'A B C D E F G A, with names',type:'neck',bpm:70,events:seqEvs(naturals(1),1,true)}),
+   lesson({id:'l-sharps',title:'Sharps and flats: the plots in between',
+     a:'The natural notes A to G are houses along a street, with an empty plot (one fret) between most of them. Those plots are the sharps and flats. Two pairs of houses are next-door neighbours with no plot between: B and C, E and F.',
+     b:'A sharp (♯) is one fret up, a flat (♭) one fret down, so F♯ and G♭ are the same fret. That’s why fret 1 on the B string is C, and fret 1 on the high E string is F.',
+     fig:{notes:[0,1,2,3,4,5].map(f=>({s:1,f,label:NN(1,f)})),from:0,to:6},
+     h:['On the A string play A (open), B (fret 2), C (fret 3). B to C is only one fret.','On the low E string play E (open) and F (fret 1): neighbours again.','Find F♯ on the low E string (fret 2). It’s also called G♭.'],
+     q:{q:'What note is at fret 1 on the B string?',o:['C','C♯','A♯'],a:0,why:'B and C are next-door neighbours with no fret between them, so one fret above B is C.'}}),
+   defEx({id:'d-names',title:'Notes on the D string',sub:'D E F G A B C D, with names',type:'neck',bpm:70,events:seqEvs(nat2(2),1,true)}),
+   defEx({id:'g-names',title:'Notes on the G string',sub:'G A B C D E F G, with names',type:'neck',bpm:70,events:seqEvs(nat2(3),1,true)}),
    defEx({id:'octaves',title:'Octave jumps',sub:'Knight’s move to the same note, higher',type:'neck',bpm:70,events:octavePairs()}),
-   defEx({id:'every-g',title:'Find every G',sub:'No fret numbers: you find them',type:'neck',bpm:60,mode:'practice',events:mel([[0,3,2,'G',1],[1,10,2,'G',1],[2,5,2,'G',1],[3,0,2,'G',1],[4,8,2,'G',1],[5,3,2,'G',1]])})]},
- {id:'u6',title:'Colour chords',color:'#2FD4D4',level:2,lesson:{t:'Chords have jobs: home, visit, road home',a:'In any key, I is home, IV is visiting the neighbour, and V is the road home: it feels restless until it lands back on I.',h:['Play the blues slowly first; sevenths want to move.','Keep shared fingers down between chords: they’re anchors.','Use Practice mode until every change rings clean.']},
+   defEx({id:'every-g',title:'Find every G',sub:'No fret numbers: you find them',type:'neck',bpm:60,mode:'practice',events:mel([[0,3,2,'G',1],[1,10,2,'G',1],[2,5,2,'G',1],[3,0,2,'G',1],[4,8,2,'G',1],[5,3,2,'G',1]])}),
+   defEx({id:'every-c',title:'Find every C',sub:'One C on each string, low to high',type:'neck',bpm:60,mode:'practice',events:mel([[0,8,2,'C',1],[1,3,2,'C',1],[2,10,2,'C',1],[3,5,2,'C',1],[4,1,2,'C',1],[5,8,2,'C',1]])}),
+   defEx({id:'every-a',title:'Find every A',sub:'One A on each string, low to high',type:'neck',bpm:60,mode:'practice',events:mel([[0,5,2,'A',1],[1,0,2,'A',1],[2,7,2,'A',1],[3,2,2,'A',1],[4,10,2,'A',1],[5,5,2,'A',1]])})]},
+
+ {id:'u7',title:'Colour chords',color:'#2FD4D4',level:2,lesson:{t:'Chords have jobs: home, visit, road home',a:'In any key, I is home, IV is visiting the neighbour, and V is the road home: it feels restless until it lands back on I.',h:['Play the blues slowly first; sevenths want to move.','Keep shared fingers down between chords: they’re anchors.','Use Practice mode until every change rings clean.']},
   items:[
+   lesson({id:'l-seventh',title:'Sevenths: an open door',
+     a:'A plain chord is a room you can stay in. A seventh chord is an open door: it wants you to walk through to the next chord. G7 opens straight into C.',
+     b:'G7 is G with the top note dropped from fret 3 to fret 1 on the high E string. That F leans toward the E in a C chord. Blues uses sevenths everywhere, because blues loves an open door.',
+     fig:{chords:['G','G7','C']},
+     hear:[{t:'G, then C',seq:['G','C']},{t:'G7, then C',seq:['G7','C']}],
+     h:['Play G, then C.','Play G7, then C. Hear how much harder G7 pulls?','Try E7 to A and A7 to D: the same door into different rooms.'],
+     q:{q:'Where does G7 want to go?',o:['C','D','Em'],a:0,why:'G7 is the V7 chord of C; its F and B resolve to E and C.'}}),
    defEx({id:'blues-a',title:'12-bar blues in A',sub:'A7, D7 and E7',type:'chords',bpm:90,events:chordEvs(['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'],4)}),
+   defEx({id:'e-b7',title:'E and B7',sub:'The doorway into E',type:'chords',bpm:70,tip:'Keep the middle finger on the A string at fret 2 for both chords: it’s your anchor.',events:chordEvs(rep(['E','B7'],4),4)}),
+   defEx({id:'g7-c',title:'C and G7',sub:'The strongest pull in music',type:'chords',bpm:75,events:chordEvs(rep(['C','G7'],4),4)}),
    defEx({id:'g-cadd9',title:'G, Cadd9, D',sub:'Two fingers never move',type:'chords',bpm:80,events:chordEvs(rep(['G','Cadd9','D','G'],2),4)}),
    defEx({id:'c-fmaj7',title:'C and Fmaj7',sub:'The friendly F',type:'chords',bpm:75,events:chordEvs(rep(['C','Fmaj7'],4),4)}),
-   defEx({id:'d-sus',title:'Sus chords',sub:'D, Dsus4, D, Dsus2',type:'chords',bpm:75,events:chordEvs(rep(['D','Dsus4','D','Dsus2'],2),4)})]},
- {id:'u7',title:'Barre chords',color:'#B48CFF',level:3,lesson:{t:'A barre is a capo made of your finger',a:'Your index finger lays down a new nut and the other fingers play an open shape on top. The shape is a cookie cutter: slide it to stamp out a new chord at any fret.',h:['Roll the index slightly onto its bony edge.','Keep the thumb low behind the neck and pull back gently with the arm.','A high-action guitar makes barres much harder: use Practice mode and short sessions.']},
+   lesson({id:'l-numbers',title:'Chord numbers: house numbers on any street',
+     a:'Number the notes of a key 1 to 7, like houses on a street. The chords on houses 1, 4 and 5 (I, IV and V) are the family that lives there. Move to another key, a new street, and the house numbers stay the same.',
+     b:'In G, I IV V is G, C, D. In D it’s D, G, A. In A it’s A, D, E. Musicians say “one, four, five” so they can play a song in any key.',
+     fig:{table:[['Key','I','IV','V'],['G','G','C','D'],['C','C','F','G'],['D','D','G','A'],['A','A','D','E'],['E','E','A','B']]},
+     h:['Play I IV V I in G: G, C, D, G.','Now the same numbers in D: D, G, A, D. Same feeling, new street.','Play the 12-bar blues in A again and name each chord’s number: I, IV or V.'],
+     q:{q:'In the key of G, the V chord is…',o:['C','D','Em'],a:1,why:'Count up the G major scale: G (1), A (2), B (3), C (4), D (5).'}}),
+   defEx({id:'am7-d7',title:'Am7, D7, G',sub:'A jazzy turnaround: ii, V, I',type:'chords',bpm:75,events:chordEvs(rep(['Am7','D7','G','G'],2),4)}),
+   defEx({id:'d-sus',title:'Sus chords',sub:'D, Dsus4, D, Dsus2',type:'chords',bpm:75,events:chordEvs(rep(['D','Dsus4','D','Dsus2'],2),4)}),
+   defEx({id:'a-sus',title:'A with sus chords',sub:'A, Asus4, A, Asus2',type:'chords',bpm:75,events:chordEvs(rep(['A','Asus4','A','Asus2'],2),4)}),
+   chTool('ch-e-b7','E','B7',[10,18,25])]},
+
+ {id:'u8',title:'Barre chords',color:'#B48CFF',level:3,lesson:{t:'A barre is a capo made of your finger',a:'Your index finger lays down a new nut and the other fingers play an open shape on top. The shape is a cookie cutter: slide it to stamp out a new chord at any fret.',h:['Roll the index slightly onto its bony edge.','Keep the thumb low behind the neck and pull back gently with the arm.','A high-action guitar makes barres much harder: use Practice mode and short sessions.']},
   items:[
+   lesson({id:'l-smallf',title:'Start small: the mini barre',
+     a:'Before lifting a full barbell, you lift a light one. The small F barres only two strings instead of six.',
+     b:'Small F: index flat across the B and high E strings at fret 1, middle on the G string at fret 2, ring on the D string at fret 3. Skip the two thick strings. Fmaj7, then small F, then full F is a three-step ladder.',
+     fig:{chords:['Fmaj7',SMALLF,'F']},
+     hear:[{t:'Small F',chord:SMALLF},{t:'Full F',chord:'F'}],
+     h:['Play Fmaj7. Now lay the index flat so it also presses the high E at fret 1: that’s the small F.','Pick each of the four strings. If the high E buzzes, roll the index slightly onto its bony side.','Change from C to small F slowly, eight times.'],
+     q:{q:'How many strings does the index press in the small F?',o:['One','Two','Six'],a:1,why:'It barres only the B and high E strings at fret 1.'}}),
+   defEx({id:'small-f',title:'C and the small F',sub:'Four strings, one mini barre',type:'chords',bpm:70,events:chordEvs(rep(['C',SMALLF],4),4)}),
    defEx({id:'c-f',title:'C and F',sub:'Your first full barre chord',type:'chords',bpm:70,events:chordEvs(rep(['C','F'],4),4)}),
+   lesson({id:'l-squeeze',title:'Pull, don’t pinch',
+     a:'Hanging from a pull-up bar, you don’t squeeze the bar harder; your body weight does the work. In a barre, let the weight of your arm pull the fingers into the neck instead of pinching with the thumb.',
+     b:'Keep the thumb low behind the neck, behind the middle finger, and pull back gently from the shoulder. Press only as hard as it takes for each string to ring. On a high-action guitar barres are genuinely hard: keep sessions short, rest often, and stop if it hurts.',
+     fig:{chords:['F']},
+     h:['Make the F shape and pick each string. Note which ones buzz.','Take the thumb off the neck completely and pull back with the arm. Do the strings still ring? That’s the arm doing the work.','Put the thumb back, lightly, and relax the pressure between strums.'],
+     q:{q:'Where should most of the barre pressure come from?',o:['Squeezing hard with the thumb','The weight of the arm pulling back','Pressing harder with the little finger'],a:1,why:'A thumb squeeze tires the hand fast. Arm weight is free and steady.'}}),
+   defEx({id:'fifties-f',title:'Fifties with a full F',sub:'C, Am, F, G',type:'chords',bpm:75,events:chordEvs(rep(['C','Am','F','G'],2),4)}),
    defEx({id:'d-bm',title:'D, Bm, G, A',sub:'The Bm barre in a pop progression',type:'chords',bpm:75,events:chordEvs(rep(['D','Bm','G','A'],2),4)}),
+   defEx({id:'am-slide',title:'Slide the minor A shape',sub:'Bm, C♯m and Dm with one shape',type:'chords',bpm:70,events:chordEvs([11,1,2,1,11].map(r=>shapeObj(aMin(r))),4)}),
    defEx({id:'e-walk',title:'Slide the E shape',sub:'F, G and A with one shape',type:'chords',bpm:70,events:chordEvs([5,7,9,7,5].map(r=>shapeObj(eShape(r))),4)}),
-   defEx({id:'caged-c',title:'C across the neck',sub:'All five CAGED shapes',type:'chords',bpm:70,events:chordEvs((s=>s.concat(s.slice(0,-1).reverse()))(shapesFor(0,'maj')).map(shapeObj),4)})]},
+   defEx({id:'fsm-prog',title:'F♯m, D, A, E',sub:'A minor barre in a rock progression',type:'chords',bpm:75,events:chordEvs(rep(['F#m','D','A','E'],2),4)}),
+   defEx({id:'caged-c',title:'C across the neck',sub:'All five CAGED shapes',type:'chords',bpm:70,events:chordEvs((s=>s.concat(s.slice(0,-1).reverse()))(shapesFor(0,'maj')).map(shapeObj),4)}),
+   chTool('ch-f-c','F','C',[8,14,20],'The barre-chord test: count clean changes for 60 seconds.')]},
 ];
+
 const SONGBOOK=[
  {title:'Melodies',items:[
    defEx({id:'mary',title:'Mary Had a Little Lamb',sub:'Traditional · single notes',type:'notes',bpm:100,events:MARY}),'ode','twinkle']},
@@ -2404,12 +2600,18 @@ const SONGBOOK=[
    'blues-a']},
 ];
 const PATH_IDS=[].concat(...UNITS.map(u=>u.items.map(i=>typeof i==='string'?i:i.id)));
+const PATH_EX=PATH_IDS.filter(id=>!LSN[id]);
+const isRead=id=>!!(state.read||{})[id];
+const itemDone=id=>LSN[id]?isRead(id):exRec(id).stars>=1;
+const exItems=u=>u.items.filter(i=>!i.lesson);
 const SONG_IDS=[].concat(...SONGBOOK.map(sec=>sec.items.map(i=>typeof i==='string'?i:i)));
 const unitOf=id=>UNITS.find(u=>u.items.some(i=>(typeof i==='string'?i:i.id)===id));
-const toolItem=id=>{for(const u of UNITS)for(const i of u.items)if(typeof i==='object'&&i.id===id)return i;return null;};
+const toolItem=id=>{for(const u of UNITS)for(const i of u.items)if(typeof i==='object'&&i.id===id&&!i.lesson)return i;return null;};
 const exRec=id=>(state.ex||(state.ex={}))[id]||{stars:0,best:0,plays:0};
-function nextEx(){const ids=PATH_IDS;const first0=ids.find(id=>exRec(id).stars<1);if(first0)return first0;const lt3=ids.find(id=>exRec(id).stars<3);return lt3||ids[0];}
-function unitStars(u){return u.items.reduce((a,i)=>a+exRec(typeof i==='string'?i:i.id).stars,0);}
+function nextEx(){const first0=PATH_IDS.find(id=>!itemDone(id));if(first0)return first0;const lt3=PATH_EX.find(id=>exRec(id).stars<3);return lt3||PATH_IDS[0];}
+function unitStars(u){return exItems(u).reduce((a,i)=>a+exRec(typeof i==='string'?i:i.id).stars,0);}
+function unitPct(u){const ex=exItems(u),ls=u.items.filter(i=>i.lesson);const got=unitStars(u)+3*ls.filter(l=>isRead(l.id)).length;return Math.round(100*got/(3*(ex.length+ls.length)));}
+const nodeIcon=ex=>ex.lesson?'book':ex.tool==='changes'?'timer':ex.tool?'jam':ex.icon||(ex.type==='scale'?'scale':ex.type==='neck'?'neck':ex.type);
 
 /* ---------- player ---------- */
 const PL={ex:null,mode:'play',speed:1,click:true,run:false,paused:false,evs:[],t:0,realStart:0,last:0,raf:0,unsub:null,listen:false,wait:null,combo:0,maxCombo:0,pops:[],nextBeat:0,nextGuide:0,ignoreUntil:0,done:false,pushed:false,W:0,H:0,dpr:1,helpKey:'',wrongs:0,started:false};
@@ -2570,7 +2772,7 @@ function plFinish(){
   const prev=exRec(ex.id),rec={stars:Math.max(prev.stars,stars),best:Math.max(prev.best,PL.mode==='play'&&!watched?pct:0),plays:prev.plays+1,last:dkey()};
   if(!watched){state.ex[ex.id]=rec;const d=dkey();state.days[d]=Math.max(state.days[d]||0,1);pushRun({d,kind:'ex-'+ex.type,name:ex.title,acc:PL.mode==='play'?pct:100,off,n,bpm:Math.round(ex.bpm*PL.speed)});save();}
   if(PL.wk){ensureToday();state.today.done[PL.wk]=true;save();}
-  const seq=WARM_IDS.includes(ex.id)?WARM_IDS:PATH_IDS.includes(ex.id)?PATH_IDS:SONG_IDS,si=seq.indexOf(ex.id),nid=si>=0?seq[si+1]:null,next=nid&&(EX[nid]||toolItem(nid)),wkNext=PL.wk?nextStep():null;
+  const seq=WARM_IDS.includes(ex.id)?WARM_IDS:PATH_IDS.includes(ex.id)?PATH_IDS:SONG_IDS,si=seq.indexOf(ex.id),nid=si>=0?seq[si+1]:null,next=nid&&(EX[nid]||toolItem(nid)||LSN[nid]),wkNext=PL.wk?nextStep():null;
   const msg=watched?'Watch-and-listen run. Open the installed app to be heard and scored.':PL.mode==='practice'?'Every note found. Now try it in Play mode for up to three stars.':stars===3?'Brilliant. Move on, or come back tomorrow to keep it fresh.':stars===2?'Nearly there. One more run usually gets the third star.':stars===1?'Good start. Try Practice mode or a slower speed for the tricky parts.':'Too fast for now. Practice mode waits for you, then speed up.';
   const end=$('#p-end');end.hidden=false;
   end.innerHTML=`<div class="p-endcard">
@@ -2600,25 +2802,25 @@ function updTop(){
 setInterval(()=>{if(document.visibilityState==='visible')updTop();},30000);
 function exCard(id,big){const ex=EX[id],r=exRec(id),u=unitOf(id);return `<button class="scard" data-act="ex-open" data-id="${id}"><span class="sthumb t-${ex.type}" style="--uc:${u?u.color:(ex.color||'#4DA3FF')}">${ico(ex.icon||(ex.type==='scale'?'scale':ex.type==='neck'?'neck':ex.type))}</span><span class="smeta"><b>${ex.title}</b><span>${ex.sub}</span>${starsSVG(r.stars,14)}</span></button>`;}
 function renderHome(){
-  const nid=nextEx(),nx=EX[nid]||toolItem(nid),nu=unitOf(nid),r=exRec(nid),hr=new Date().getHours();
+  const nid=nextEx(),nx=EX[nid]||toolItem(nid)||LSN[nid],nu=unitOf(nid),r=exRec(nid),hr=new Date().getHours(),isL=!!LSN[nid];
   $('#v-home').innerHTML=`
   ${installCard()}
   ${state.welcomed?'':`<div class="ycard welcome"><h2>Welcome! Let’s get you playing</h2><p>Start each day with <b>Today’s workout</b>: a stretch, a finger warm-up and a few drills. Then follow the path below. Each exercise scrolls notes toward a white line and listens to you play; score high to earn up to three stars.</p>
     <div class="row"><button class="pbtn" data-act="go-tuner">Tune up first</button><button class="pbtn" data-act="cal-open">Calibrate timing</button><button class="pbtn go" data-act="welcomed">Got it</button></div></div>`}
   ${workoutCard()}
   <div class="hero" style="--uc:${nu?nu.color:'#4DA3FF'}">
-    <div class="hero-txt"><span class="kicker">${hr<12?'Good morning':hr<18?'Good afternoon':'Good evening'} · ${r.plays?'Keep going':'Up next'}</span><h1>${nx.title}</h1><p>${nu?nu.title+' · ':''}${nx.sub}</p>${starsSVG(r.stars,18)}</div>
+    <div class="hero-txt"><span class="kicker">${hr<12?'Good morning':hr<18?'Good afternoon':'Good evening'} · ${isL?'Lesson':r.plays?'Keep going':'Up next'}</span><h1>${nx.title}</h1><p>${nu?nu.title+' · ':''}${isL?'A short lesson with something to try on the guitar':nx.sub}</p>${isL?'':starsSVG(r.stars,18)}</div>
     <button class="bigplay" data-act="ex-open" data-id="${nid}" aria-label="Open ${nx.title}">${IC.play}</button>
   </div>
-  ${UNITS.map((u,ui)=>{const got=unitStars(u),tot=u.items.length*3;return `
+  ${UNITS.map((u,ui)=>{const got=unitStars(u),tot=exItems(u).length*3;return `
   <section class="unit" style="--uc:${u.color}">
-    <div class="unit-h"><span class="ubadge">${ui+1}</span><div class="unit-t"><h2>${u.title}</h2><div class="ubar"><b style="width:${Math.round(100*got/tot)}%"></b></div></div><div class="ustars">${star1(15)}<span>${got}/${tot}</span></div></div>
+    <div class="unit-h"><span class="ubadge">${ui+1}</span><div class="unit-t"><h2>${u.title}</h2><div class="ubar"><b style="width:${unitPct(u)}%"></b></div></div><div class="ustars">${star1(15)}<span>${got}/${tot}</span></div></div>
     <button class="lessonbtn" data-act="lesson-open" data-u="${ui}"><span class="lb-i">i</span><span><b>${u.lesson.t}</b><span>Tap for the idea behind this unit</span></span></button>
     ${u.level&&u.level>state.settings.level?`<p class="note" style="padding:0 4px">Level ${u.level} unit: fine to try, but finish the units above first.</p>`:''}
-    <div class="nodes">${u.items.map((it,i)=>{const id=typeof it==='string'?it:it.id,ex=EX[id]||it,rr=exRec(id),isNext=id===nid;
-      return `<button class="node${rr.stars?' done':''}${isNext?' next':''}" data-act="ex-open" data-id="${id}" style="--off:${[0,1,2,1][i%4]}">
-        <span class="ncirc">${ico(ex.tool?'jam':ex.type==='scale'?'scale':ex.type==='neck'?'neck':ex.type)}</span>
-        <span class="nlab"><b>${ex.title}</b>${starsSVG(rr.stars,13)}</span></button>`;}).join('')}</div>
+    <div class="nodes">${u.items.map((it,i)=>{const id=typeof it==='string'?it:it.id,ex=EX[id]||it,rr=exRec(id),isNext=id===nid,L=!!ex.lesson,dn=L?isRead(id):rr.stars;
+      return `<button class="node${L?' lnode':''}${dn?' done':''}${isNext?' next':''}" data-act="ex-open" data-id="${id}" style="--off:${[0,1,2,1][i%4]}">
+        <span class="ncirc">${ico(L&&dn?'check':nodeIcon(ex))}</span>
+        <span class="nlab">${L?`<span class="ltag">Lesson${dn?' · read':''}</span>`:ex.tool==='changes'?'<span class="ltag">Timed drill</span>':''}<b>${ex.title}</b>${L?'':starsSVG(rr.stars,13)}</span></button>`;}).join('')}</div>
   </section>`;}).join('')}`;
 }
 function renderSongbook(){
@@ -2653,13 +2855,14 @@ function renderPractice(){
 }
 function renderRecView(){$('#v-rec').innerHTML=`<div class="card stack" id="rec-card">${recHTML()}</div>`;}
 function renderMe(){
-  const tot=PATH_IDS.length*3,got=PATH_IDS.reduce((a,id)=>a+exRec(id).stars,0);
+  const tot=PATH_EX.length*3,got=PATH_EX.reduce((a,id)=>a+exRec(id).stars,0),lsAll=Object.keys(LSN),lsRead=lsAll.filter(isRead).length;
   $('#v-me').innerHTML=`<h1 class="vh">Progress</h1>
   <div class="mestats"><div>${ico('flame','fl')}<b>${streak()}</b><span>day streak</span></div><div>${star1(22)}<b>${got}</b><span>of ${tot} stars</span></div><div><b>${weekMinutes()}</b><span>min this week</span></div></div>
   <div class="ycard stack"><div class="row" style="justify-content:space-between"><h2>Daily goal</h2>${seg('goal',[['10','10 min'],['15','15 min'],['20','20 min'],['30','30 min']],String(state.settings.goal||15),'Daily goal')}</div>
     <p class="note">The ring at the top fills as you play. Practice time counts by itself while exercises and drills run.</p></div>
   <div class="ycard stack"><h2>Warm-ups</h2><div class="prow"><b>Stretch sessions</b><span class="mono">${(state.stretch||{}).n||0}</span></div><div class="prow"><b>Finger warm-ups</b><div class="pbar"><b style="width:${Math.round(100*WARM_IDS.reduce((a,id)=>a+exRec(id).stars,0)/(WARM_IDS.length*3))}%;background:#2FD4D4"></b></div><span class="mono">${WARM_IDS.reduce((a,id)=>a+exRec(id).stars,0)}/${WARM_IDS.length*3}</span></div></div>
-  <div class="ycard stack"><h2>Your path</h2>${UNITS.map(u=>{const g=unitStars(u),t=u.items.length*3;return `<div class="prow"><b>${u.title}</b><div class="pbar"><b style="width:${Math.round(100*g/t)}%;background:${u.color}"></b></div><span class="mono">${g}/${t}</span></div>`;}).join('')}</div>
+  <div class="ycard stack"><h2>Your path</h2>${UNITS.map(u=>{const g=unitStars(u),t=exItems(u).length*3;return `<div class="prow"><b>${u.title}</b><div class="pbar"><b style="width:${unitPct(u)}%;background:${u.color}"></b></div><span class="mono">${g}/${t}</span></div>`;}).join('')}
+    <div class="prow"><b>Lessons read</b><div class="pbar"><b style="width:${Math.round(100*lsRead/lsAll.length)}%;background:var(--blue)"></b></div><span class="mono">${lsRead}/${lsAll.length}</span></div></div>
   ${insightsHTML()}
   ${progressHTML()}
   <div class="row" style="justify-content:center"><button class="pbtn" data-act="settings">Settings and backup</button></div>`;
@@ -2667,9 +2870,12 @@ function renderMe(){
 function openSheet(html){const s=$('#sheet');s.innerHTML=`<div class="sheet-bg" data-act="sheet-close"></div><div class="sheet-card" role="dialog" aria-modal="true"><button class="sheet-x" data-act="sheet-close" aria-label="Close">×</button>${html}</div>`;s.hidden=false;document.body.classList.add('noscroll');}
 function closeSheet(){$('#sheet').hidden=true;$('#sheet').innerHTML='';if($('#player').hidden)document.body.classList.remove('noscroll');}
 function exSheet(id){
-  const ti=toolItem(id);if(ti){const r=exRec(id);openSheet(`<span class="kicker">${unitOf(id).title}</span><h2>${ti.title}</h2><p>${ti.sub}</p>${starsSVG(r.stars,22)}
-    <p class="note">The band plays; you solo with the scale shown on the neck. With headphones on, the app scores how many of your notes were in key: 70% earns one star, 85% two, 95% three.</p>
-    <div class="row"><button class="pbtn go big" data-act="tool-item" data-id="${id}">${ico('play')}Open Jam</button></div>`);return;}
+  if(LSN[id]){lessonItemSheet(id);return;}
+  const ti=toolItem(id);if(ti){const r=exRec(id),jam=ti.tool==='jam',pa=ti.params[1];openSheet(`<span class="kicker">${unitOf(id).title}${jam?'':' · Timed drill'}</span><h2>${ti.title}</h2><p>${ti.sub}</p>${starsSVG(r.stars,22)}
+    ${jam?`<p class="note">The band plays; you solo with the scale shown on the neck. With headphones on, the app scores how many of your notes were in key: 70% earns one star, 85% two, 95% three.</p>`
+      :`<div class="libdiag">${[pa.a,pa.b].map(n=>`<div><div style="width:76px">${chordSVG(chordBy(n))}</div><b>${label(n)}</b></div>`).join('')}</div>
+      <p class="note">Change back and forth for 60 seconds and count only clean changes, where every string rings. ${ti.goal[0]} changes earn one star, ${ti.goal[1]} two, ${ti.goal[2]} three. Save your score at the end to collect the stars.${r.best?` Your best so far: ${r.best}.`:''}</p>`}
+    <div class="row"><button class="pbtn go big" data-act="tool-item" data-id="${id}">${ico('play')}${jam?'Open Jam':'Start the drill'}</button></div>`);return;}
   const ex=EX[id],r=exRec(id),u=unitOf(id),uniq=[...new Map(ex.events.filter(e=>e.k!=='n').map(e=>[e.name,e.shape])).entries()];
   const notes=[...new Map(ex.events.filter(e=>e.k==='n').map(e=>[e.s+'-'+e.f,e])).values()];
   const what=uniq.length?`<div class="libdiag">${uniq.map(([n,sh])=>`<div><div style="width:76px">${chordSVG(sh)}</div><b>${label(n)}</b></div>`).join('')}</div>`
@@ -2682,6 +2888,35 @@ function exSheet(id){
 function lessonSheet(ui){const u=UNITS[ui],L=u.lesson,first=u.items[0],fid=typeof first==='string'?first:first.id;
   openSheet(`<span class="kicker">Unit ${ui+1} · ${u.title}</span><h2>${L.t}</h2><p class="analogy">${L.a}</p><span class="eyebrow">Try this with the guitar in your lap</span><ol class="stack" style="gap:6px;padding-left:1.2em;margin:0">${L.h.map(x=>`<li>${x}</li>`).join('')}</ol>
     <div class="row"><button class="pbtn go big" data-act="ex-open" data-id="${fid}">${ico('play')}Start this unit</button></div>`);}
+/* path lessons: card with analogy, picture, sounds, hands-on steps and a quick check */
+const chordOf=c=>typeof c==='string'?chordBy(c):c;
+function strumFig(id){const P=patBy(id),cnt=P.beats===3?['1','&','2','&','3','&']:['1','&','2','&','3','&','4','&'];
+  return `<div class="strumfig"><b>${P.name}</b><div class="sgridf" style="--n:${cnt.length}">${cnt.map(c=>`<span class="c">${c}</span>`).join('')}${[...P.g].map(g=>`<span class="a${g==='.'?' rest':''}">${g==='D'?'↓':g==='U'?'↑':'·'}</span>`).join('')}</div></div>`;}
+function lessonFig(f,id){
+  if(!f)return '';
+  if(f.chords)return `<div class="libdiag lsfig">${f.chords.map(c=>{const o=chordOf(c);return `<div><div style="width:84px">${chordSVG(o)}</div><b>${label(o.label||o.n)}</b></div>`;}).join('')}</div>`;
+  if(f.notes)return `<div class="fbwrap lsfig">${fretboardSVG({from:f.from||0,to:f.to||12,notes:f.notes,id:'ls-'+id})}</div>`;
+  if(f.tab)return `<pre class="tabfig">${esc(f.tab)}</pre>`;
+  if(f.strum)return `<div class="stack" style="gap:8px">${f.strum.map(strumFig).join('')}</div>`;
+  if(f.pima)return `<div class="pimafig">${[['e','a','ring'],['B','m','middle'],['G','i','index'],['D','p','thumb'],['A','p','thumb'],['E','p','thumb']].map(([s,l,n])=>`<div><span class="ps">${s}</span><span class="pl pl-${l}">${l}</span><span class="pn">${n}</span></div>`).join('')}</div>`;
+  if(f.table)return `<div class="tblwrap"><table class="numtbl"><thead><tr>${f.table[0].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${f.table.slice(1).map(r=>`<tr>${r.map((c,i)=>i?`<td>${label(c)}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  return '';
+}
+function lessonItemSheet(id){
+  const L=LSN[id],u=unitOf(id),ui=UNITS.indexOf(u),ni=PATH_IDS[PATH_IDS.indexOf(id)+1],nx=ni&&(EX[ni]||toolItem(ni)||LSN[ni]),rd=isRead(id);
+  openSheet(`<span class="kicker">Lesson · Unit ${ui+1} · ${u.title}${rd?' · read':''}</span><h2>${L.title}</h2>
+    <p class="analogy">${L.a}</p>${L.b?`<p>${L.b}</p>`:''}
+    ${lessonFig(L.fig,id)}
+    ${L.hear?`<div class="row hearrow">${L.hear.map((h,i)=>`<button class="pbtn" data-act="ls-hear" data-id="${id}" data-i="${i}">${ico('ear')}${h.t}</button>`).join('')}</div>`:''}
+    <span class="eyebrow">Try this with the guitar in your lap</span><ol class="stack" style="gap:6px;padding-left:1.2em;margin:0">${L.h.map(x=>`<li>${x}</li>`).join('')}</ol>
+    ${L.q?`<div class="lsquiz"><span class="eyebrow">Quick check</span><p><b>${L.q.q}</b></p><div class="qopts">${L.q.o.map((o,i)=>`<button class="qopt" data-act="ls-quiz" data-id="${id}" data-i="${i}">${o}</button>`).join('')}</div><p class="qfb" hidden></p></div>`:''}
+    <div class="row sheet-actions"><button class="pbtn go big" data-act="ls-done" data-id="${id}"${nx?' data-next="1"':''}>${ico('check')}Got it${nx?`<small>Next: ${nx.title}</small>`:''}</button></div>`);
+}
+function lsHear(id,i){const h=LSN[id].hear[i];A.init();freeSpeaker();const t=A.now();
+  if(h.chord)A.strum(chordOf(h.chord).f,t);
+  else if(h.seq)h.seq.forEach((n,k)=>A.strum(chordOf(n).f,t+k*1.4));
+  else if(h.notes)h.notes.forEach(([s,f],k)=>A.pluck(OPEN[s]+f,t+k*0.42,0.5));}
+function pathLessonsHTML(){return `<section class="stack" style="gap:10px"><h2>Lessons on your path</h2><div class="sgrid2">${UNITS.map(u=>u.items.filter(i=>i.lesson).map(L=>`<button class="scard" data-act="ex-open" data-id="${L.id}"><span class="sthumb" style="--uc:${u.color}">${ico(isRead(L.id)?'check':'book')}</span><span class="smeta"><b>${L.title}</b><span>${u.title}${isRead(L.id)?' · read':''}</span></span></button>`).join('')).join('')}</div></section>`;}
 function openTool(v,p){closeSheet();go(v,p||{});}
 
 /* ---------- v1.5: finger warm-ups, guided stretches, daily workout ---------- */
@@ -2955,6 +3190,7 @@ function go(v,p){
   if(v==='drills'){if(p.panel)DR.panel=p.panel;if(p.pat)ST.pat=p.pat;if(p.prog)PG.prog=p.prog;if(p.key!=null)PG.key=p.key;if(p.a){CH.a=p.a;CH.b=p.b;CH.phase='idle';}if(p.set)RS.set=p.set.slice();if(p.per)RS.per=p.per;if(p.bpm)RS.bpm=p.bpm;}
   if(v==='ear'){if(p.panel)EAR.panel=p.panel;if(p.nfStr){EAR.nfStr=p.nfStr;EAR.nf=null;}}
   if(v==='songs')JM.fromPath=p.fromPath||null;
+  if(v==='drills')CH.fromPath=p.fromPath||null;
   if(TOOL_TAB[v])TOOL_FROM=p.from||(TOOL_TAB[VIEW]?TOOL_FROM:null);
   if(TOOL_TAB[v]&&VIEW!==v){try{history.pushState({tool:v},'','#'+v);}catch(e){}}
   show(v);
@@ -3057,6 +3293,9 @@ document.addEventListener('click',e=>{
    case 'ex-open':closeSheet();exSheet(el.dataset.id);break;
    case 'ex-play':closeSheet();openPlayer(el.dataset.id,el.dataset.mode);break;
    case 'lesson-open':lessonSheet(+el.dataset.u);break;
+   case 'ls-hear':lsHear(el.dataset.id,+el.dataset.i);break;
+   case 'ls-quiz':{const L=LSN[el.dataset.id],i=+el.dataset.i,ok=i===L.q.a,box=el.closest('.lsquiz');box.querySelectorAll('.qopt').forEach((b,k)=>{b.classList.toggle('right',ok&&k===i);b.classList.toggle('wrong',!ok&&k===i);});const fb=box.querySelector('.qfb');fb.hidden=false;fb.className='qfb '+(ok?'ok':'no');fb.innerHTML=ok?`<b>Right.</b> ${L.q.why}`:'<b>Not quite.</b> Have another go.';break;}
+   case 'ls-done':{const id=el.dataset.id;(state.read=state.read||{})[id]=dkey();save();closeSheet();renderView(VIEW);const ni=PATH_IDS[PATH_IDS.indexOf(id)+1];if(ni&&el.dataset.next)setTimeout(()=>exSheet(ni),120);break;}
    case 'sheet-close':closeSheet();break;
    case 'tool':{closeSheet();if(el.dataset.k!=null){const t=TILES[+el.dataset.k];go(t[0],{...t[1]});}else go(el.dataset.v,{panel:el.dataset.p});break;}
    case 'tool-item':{const ti=toolItem(el.dataset.id);closeSheet();go(ti.params[0],{...ti.params[1],fromPath:ti.id});break;}
@@ -3118,7 +3357,8 @@ document.addEventListener('click',e=>{
    case 'ch-start':(CH.phase==='count'||CH.phase==='go')?chStop(false):chStart();break;
    case 'ch-tap':if(CH.phase==='go'){CH.count++;$('#ch-count').textContent=CH.count;if(navigator.vibrate)try{navigator.vibrate(12);}catch(_){}}break;
    case 'ch-adj':CH.count=Math.max(0,CH.count+(+el.dataset.d));$('#ch-final').textContent=CH.count;$('#ch-count').textContent=CH.count;break;
-   case 'ch-save':{const k=pairKey(CH.a,CH.b);(state.changes[k]=state.changes[k]||[]).push({d:dkey(),s:CH.count});state.changes[k]=state.changes[k].slice(-40);ensureToday();state.today.done.changes=true;save();CH.phase='idle';renderChanges();break;}
+   case 'ch-save':{const k=pairKey(CH.a,CH.b);(state.changes[k]=state.changes[k]||[]).push({d:dkey(),s:CH.count});
+     {const ti=CH.fromPath&&toolItem(CH.fromPath);if(ti&&pairKey(ti.params[1].a,ti.params[1].b)===k){const g=ti.goal,st=CH.count>=g[2]?3:CH.count>=g[1]?2:CH.count>=g[0]?1:0,pr=exRec(ti.id);state.ex[ti.id]={stars:Math.max(pr.stars,st),best:Math.max(pr.best,CH.count),plays:pr.plays+1,last:dkey()};setTimeout(()=>toast(st?`${st} star${st>1?'s':''} on your path: ${CH.count} clean changes.`:`${CH.count} changes. ${g[0]} earns the first star; one more each day gets you there.`),60);}}state.changes[k]=state.changes[k].slice(-40);ensureToday();state.today.done.changes=true;save();CH.phase='idle';renderChanges();break;}
    case 'ch-pair':stopRun();CH.a=el.dataset.a;CH.b=el.dataset.b;CH.phase='idle';renderChanges();break;
    case 'tune':tunePlay(+el.dataset.s);$$('.sbtn').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));break;
    case 'mm-play':mmPlay();break;
@@ -3187,7 +3427,7 @@ Sync.init();
 <div id="updbar" hidden role="status"><span id="updt">A new version is ready.</span><button id="updb" type="button">Update</button></div>
 <script>
 (function(){
-var APP_VERSION='1.5',deferred=null,bar=document.getElementById('updbar');
+var APP_VERSION='1.6',deferred=null,bar=document.getElementById('updbar');
 function msg(t){var e=document.getElementById('pwa-msg');if(e)e.textContent=t;}
 function hardUpdate(){var p=[];
  if('serviceWorker' in navigator)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));
