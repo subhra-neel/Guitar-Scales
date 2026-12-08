@@ -3423,11 +3423,13 @@ $$('[data-ico]').forEach(b=>{b.innerHTML=IC[b.dataset.ico];});
 show(RENDER[location.hash.slice(1)]?location.hash.slice(1):'home',true);
 Sync.init();
 </script>
+<script src="config.js"></script>
+<script src="store.js"></script>
 
 <div id="updbar" hidden role="status"><span id="updt">A new version is ready.</span><button id="updb" type="button">Update</button></div>
 <script>
 (function(){
-var APP_VERSION='1.6',deferred=null,bar=document.getElementById('updbar');
+var APP_VERSION='1.7',deferred=null,bar=document.getElementById('updbar');
 function msg(t){var e=document.getElementById('pwa-msg');if(e)e.textContent=t;}
 function hardUpdate(){var p=[];
  if('serviceWorker' in navigator)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));

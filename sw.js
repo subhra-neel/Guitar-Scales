@@ -1,7 +1,7 @@
 // Offline support. To release an update: change VERSION here, APP_VERSION in index.html and "version" in version.json.
-const VERSION = '1.6';
+const VERSION = '1.7';
 const CACHE = 'guitar-trainer-' + VERSION;
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'config.js', 'store.js'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
